@@ -15,6 +15,7 @@
 
 #include "ui/language.h"
 #include <string.h>
+#include "app/k10_clock.h"
 #include "app/k10_gps.h"
 #include "driver/bk4819.h"
 #include "driver/keyboard.h"
@@ -51,6 +52,22 @@ static bool       gSi;   /* Si4732 fitted (detected when the page opens) */
 static char       gLine[96];
 static uint8_t    gLineLen;
 
+static unsigned decimal_pair(const char *p)
+{
+    return (unsigned)((p[0] - '0') * 10 + p[1] - '0');
+}
+
+static void sync_clock(void)
+{
+    const unsigned d = decimal_pair(gGps.date);
+    const unsigned m = decimal_pair(gGps.date + 3);
+    const unsigned y = decimal_pair(gGps.date + 6) + 2000;
+    if (m < 1 || m > 12 || d < 1 || d > 31 || y < 2024 || y > 2099)
+        return;
+    K10_Clock_FromGps(K10_Clock_DateUtc(y, m, d) + decimal_pair(gGps.time) * 3600u +
+                      decimal_pair(gGps.time + 3) * 60u + decimal_pair(gGps.time + 6));
+}
+
 static uint8_t hexval(char c)
 {
     if (c >= '0' && c <= '9') return (uint8_t)(c - '0');
@@ -59,13 +76,14 @@ static uint8_t hexval(char c)
 }
 
 /* Copy NMEA field n (0 = talker+type) of the current line into dst. */
-static void field(unsigned n, char *dst, unsigned size)
+static unsigned field(unsigned n, char *dst, unsigned size)
 {
     const char *p = gLine;
     while (n && *p) { if (*p++ == ',') n--; }
     unsigned i = 0;
     while (*p && *p != ',' && *p != '*' && i + 1 < size) dst[i++] = *p++;
     dst[i] = 0;
+    return i;
 }
 
 /* "hhmmss..." -> "hh:mm:ss" (sep ':') or "ddmmyy" -> "dd/mm/yy" */
@@ -91,8 +109,8 @@ static void parse_line(void)
     char f[16], h[3];
 
     if (memcmp(type, "RMC", 3) == 0) {
-        field(1, f, sizeof(f));
-        if (strlen(f) >= 6)
+        const bool hasTime = field(1, f, sizeof(f)) >= 6;
+        if (hasTime)
             split3(gGps.time, f, ':');
         field(2, f, sizeof(f));
         gGps.valid = f[0];
@@ -105,12 +123,15 @@ static void parse_line(void)
         if (f[0] && (h[0]=='E' || h[0]=='W') && !h[1])
             sprintf(gGps.lon, "%s %c", f, h[0]);
         if (!gGps.lat[0] || !gGps.lon[0]) gGps.valid = 'V';
-        field(9, f, sizeof(f));
-        if (strlen(f) >= 6)
+        const bool hasDate = field(9, f, sizeof(f)) >= 6;
+        if (hasDate)
             split3(gGps.date, f, '/');
         reportedFix = gGps.valid == 'A';
         lastFixReport = lastRmc;
         gGps.sentences++;
+        // The GPS page consumes NMEA too, while the main scheduler is paused.
+        if (reportedFix && hasTime && hasDate)
+            sync_clock();
     } else if (memcmp(type, "GGA", 3) == 0) {
         field(6, f, sizeof(f)); /* GGA fix quality, zero means lost */
         reportedFix = f[0] >= '1' && f[0] <= '5' && !f[1];
@@ -277,37 +298,6 @@ bool K10_GPS_ParseAprs(const char *la, const char *lo, int32_t *lat_ude, int32_t
     if (a > 90000000 || b > 180000000) return false;
     *lat_ude = la[7] == 'S' ? -a : a;
     *lon_ude = lo[8] == 'W' ? -b : b;
-    return true;
-}
-
-/* UTC hh mm ss of the last RMC (fix only) */
-bool K10_GPS_Utc(uint8_t hms[3])
-{
-    if (!K10_GPS_HasFix() || gGps.time[2] != ':')
-        return false;
-    hms[0] = (uint8_t)((gGps.time[0] - '0') * 10 + gGps.time[1] - '0');
-    hms[1] = (uint8_t)((gGps.time[3] - '0') * 10 + gGps.time[4] - '0');
-    hms[2] = (uint8_t)((gGps.time[6] - '0') * 10 + gGps.time[7] - '0');
-    return true;
-}
-
-/* Unix seconds from the last RMC (fix, date and time) */
-bool K10_GPS_Epoch(uint32_t *t)
-{
-    uint8_t hms[3];
-    if (!K10_GPS_Utc(hms) || gGps.date[2] != '/' || gGps.date[5] != '/')
-        return false;
-    uint32_t d = (uint32_t)((gGps.date[0] - '0') * 10 + gGps.date[1] - '0');
-    uint32_t m = (uint32_t)((gGps.date[3] - '0') * 10 + gGps.date[4] - '0');
-    int32_t  y = 2000 + (gGps.date[6] - '0') * 10 + gGps.date[7] - '0';
-    if (m < 1 || m > 12 || d < 1 || d > 31 || y < 2024)
-        return false;
-    y -= m <= 2;
-    const uint32_t yoe = (uint32_t)(y - 2000);            /* era 5 starts in 2000 */
-    const uint32_t doy = (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + d - 1;
-    const uint32_t doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    const uint32_t days = 5u * 146097u + doe - 719468u;
-    *t = days * 86400u + hms[0] * 3600u + hms[1] * 60u + hms[2];
     return true;
 }
 

@@ -13,13 +13,15 @@ typedef struct {
 extern uint8_t gK10TzIdx;                  /* (idx - 24) half hours */
 
 void     K10_Clock_Init(void);
-void     K10_Clock_Tick500ms(void);        /* GPS sync, time zone save */
+void     K10_Clock_Tick500ms(void);        /* time zone save */
 uint32_t K10_Clock_Utc(void);              /* Unix seconds, 0 if no RTC */
 bool     K10_Clock_Valid(void);
 uint32_t K10_Clock_Local(void);
 uint32_t K10_Clock_ToLocal(uint32_t utc);
 void     K10_Clock_SetUtc(uint32_t t);
 void     K10_Clock_FromHost(uint32_t t);   /* programming handshake timestamp */
+void     K10_Clock_FromGps(uint32_t utc);  /* fresh GPS fix timestamp */
+uint32_t K10_Clock_DateUtc(uint32_t year, uint32_t month, uint32_t day);  /* 2024–2099 */
 void     K10_Clock_Split(uint32_t t, k10_tm_t *tm);
 void     K10_Clock_TzText(char *s, uint8_t idx);
 void     K10_Clock_ShortText(char *s, uint32_t utc);

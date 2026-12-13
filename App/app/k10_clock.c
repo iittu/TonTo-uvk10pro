@@ -11,7 +11,6 @@
 #include "ui/language.h"
 #include <string.h>
 #include "app/k10_clock.h"
-#include "app/k10_gps.h"
 #include "audio.h"
 #include "driver/keyboard.h"
 #include "driver/py25q16.h"
@@ -34,14 +33,12 @@ static uint8_t gTzSaved;
 static bool    gRtcOk;
 
 /* ---------------------------------------------------------- date maths */
-static uint32_t days_from_civil(int32_t y, uint32_t m, uint32_t d)
+__attribute__((noinline)) uint32_t K10_Clock_DateUtc(uint32_t y, uint32_t m, uint32_t d)
 {
-    y -= m <= 2;
-    const int32_t era = (y >= 0 ? y : y - 399) / 400;
-    const uint32_t yoe = (uint32_t)(y - era * 400);
+    const uint32_t yoe = y - 2000u - (m <= 2);
     const uint32_t doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
-    const uint32_t doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    return (uint32_t)(era * 146097 + (int32_t)doe - 719468);
+    const uint32_t days = 11017u + yoe * 365 + yoe / 4 + doy; /* 2000-03-01 = day 11017 */
+    return days * 86400u;
 }
 
 void K10_Clock_Split(uint32_t t, k10_tm_t *tm)
@@ -140,14 +137,15 @@ void K10_Clock_FromHost(uint32_t t)
         K10_Clock_SetUtc(t);
 }
 
+void K10_Clock_FromGps(uint32_t utc)
+{
+    const uint32_t rtc = K10_Clock_Utc();
+    if (rtc + 2u < utc || utc + 2u < rtc)
+        K10_Clock_SetUtc(utc);
+}
+
 void K10_Clock_Tick500ms(void)
 {
-    uint32_t g;
-    if (K10_GPS_Epoch(&g)) {
-        const uint32_t r = K10_Clock_Utc();
-        if (r + 2u < g || g + 2u < r)
-            K10_Clock_SetUtc(g);
-    }
     if (gK10TzIdx > 52)
         gK10TzIdx = 24;
     if (gK10TzIdx != gTzSaved) {
@@ -233,7 +231,7 @@ static bool edit_commit(void)
             v[i] = v[i] * 10u + (uint32_t)(gDig[p++] - '0');
     if (v[0] < 2024 || v[0] > 2099 || v[1] < 1 || v[1] > 12 || v[2] < 1 || v[2] > 31 || v[3] > 23 || v[4] > 59)
         return false;
-    const uint32_t local = days_from_civil((int32_t)v[0], v[1], v[2]) * 86400u + v[3] * 3600u + v[4] * 60u;
+    const uint32_t local = K10_Clock_DateUtc(v[0], v[1], v[2]) + v[3] * 3600u + v[4] * 60u;
     K10_Clock_SetUtc((uint32_t)((int32_t)local - tz_seconds()));
     return true;
 }
