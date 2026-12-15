@@ -66,7 +66,7 @@ const uint8_t MenuListId[] =
 #undef MENU_ITEM
 
 #define MENU_ITEM(name, id) name,
-const char MenuListName[][MENU_NAME_SIZE] FW_ASSET =
+static const char MenuListName[][LCD_LABEL_STORAGE(MENU_NAME_SIZE)] FW_ASSET =
 {
 #include "menu_list.def"
 };
@@ -757,7 +757,7 @@ static void UI_MENU_DrawTopRightRoundedBadge(const char *text, const uint8_t lin
 {
     const size_t length = strlen(text);
 #ifdef ENABLE_K10_ZH
-    const size_t text_width = ZH_Width(text, FONT_SMALL_PITCH);
+    const size_t text_width = ZH_WidthSmall(text, FONT_SMALL_PITCH);
 #else
     const size_t text_width = length * (FONT_SMALL_WIDTH + 1u);
 #endif
@@ -821,6 +821,15 @@ static void UI_MENU_DrawFixedCapsule(const char *text, uint8_t cap_left,
                                      uint8_t cap_w, uint8_t y)
 {
     const uint8_t cap_right = (uint8_t)(cap_left + cap_w - 1u);
+#ifdef ENABLE_K10_ZH
+    if (ZH_HasText(text)) {
+        /* Reserve the complete LCD page for the eight-pixel inverse glyphs. */
+        ZH_DrawSmall(text, cap_left + 1u, cap_right - 1u, y & ~7u, 6);
+        for (unsigned x = cap_left; x <= cap_right; ++x)
+            gFrameBuffer[y / 8][x] ^= (x == cap_left || x == cap_right) ? 0x7eu : 0xffu;
+        return;
+    }
+#endif
     const uint8_t text_w    = (uint8_t)(strlen(text) * 4u - 1u); /* 3x5 glyphs: 4 px/char, last one 3 px wide */
     const uint8_t tx        = (uint8_t)(cap_left + (cap_w - text_w) / 2u);
     const uint8_t page      = (uint8_t)((y - 1u) >> 3);
@@ -900,7 +909,7 @@ static void UI_MENU_DrawScanMixEditor(void)
 // Name of MenuList entry `index`, read into `buffer` (MENU_NAME_SIZE bytes).
 static const char *UI_MENU_Name(uint8_t index, char *buffer)
 {
-    FW_ASSETS_STRCPY(buffer, MenuListName, index);
+    FW_ASSETS_ReadStr(buffer, MenuListName[index], MENU_NAME_SIZE);
     return buffer;
 }
 
@@ -1348,28 +1357,29 @@ void UI_DisplayMenu(void)
                 }
                 else
                 {   // show the channel name being edited
-                    //UI_PrintString(edit, menu_item_x1, 0, 2, 8);
-                    UI_PrintString(edit, menu_item_x1, menu_item_x2, 2, 8);
+                    /* The F4 editor moves one byte at a time. In a mixed name,
+                     * align each GB2312 pair with two 6-pixel cursor cells
+                     * and leave row 28 clear above the underline. */
+                    unsigned pitch = 8;
+                    unsigned x = menu_item_x1 - 1;
+#ifdef ENABLE_K10_ZH
+                    if (ZH_HasText(edit)) {
+                        pitch = 6;
+                        x += (menu_item_x2 - menu_item_x1 + 1 - 10 * pitch) / 2;
+                        ZH_Draw(edit, x + 1, 0, 16, pitch);
+                    } else
+#endif
+                        UI_PrintString(edit, menu_item_x1, menu_item_x2, 2, 8);
                     if (edit_index < 10) {
-                        // UI_PrintString("^", menu_item_x1 - 1 + (8 * edit_index),0, 4, 8); // show the cursor
-                        uint8_t x = menu_item_x1 - 1;
-                        for (uint8_t i = 0; i < 10; i++) 
-                        {
-                            if (i != edit_index) 
-                            {
-                                if (edit[i] != 'g' && edit[i] != 'j')
-                                {
-                                    UI_DrawLineBuffer(gFrameBuffer, x, 29, x + 6, 29, 1);
-                                }
+                        for (int i = 0; i < 10; i++, x += pitch) {
+                            if (i == edit_index) {
+                                const unsigned center = x + pitch / 2 - 1;
+                                UI_DrawLineBuffer(gFrameBuffer, center - 1, 30, center + 1, 30, 1);
+                                UI_DrawPixelBuffer(gFrameBuffer, center, 29, 1);
+                            } else if (edit[i] != 'g' && edit[i] != 'j') {
+                                UI_DrawLineBuffer(gFrameBuffer, x, 29, x + pitch - 2, 29, 1);
                             }
-                            else 
-                            {
-                                UI_DrawLineBuffer(gFrameBuffer, x + 2, 30, x + 4, 30, 1);
-                                UI_DrawPixelBuffer(gFrameBuffer, x + 3, 29, 1);
-                            }
-                            x += 8;
                         }
-                        
                         UI_PrintStringSmallNormal(edit_is_uppercase ? "ABC" : "abc", 77, 0, 4);
                     }
                 }
@@ -1946,7 +1956,12 @@ void UI_DisplayMenu(void)
             // draw the text lines
             for (i = 0; i < len && lines > 0; lines--)
             {
-                if (small || strlen(String + i) * 8u > menu_item_x2 - menu_item_x1 + 1u)
+#ifdef ENABLE_K10_ZH
+                const unsigned width = ZH_Width(String + i, 8);
+#else
+                const unsigned width = strlen(String + i) * 8u;
+#endif
+                if (small || width > menu_item_x2 - menu_item_x1 + 1u)
                     UI_PrintStringSmallNormal(String + i, menu_item_x1, menu_item_x2, y);
                 else
                     UI_PrintString(String + i, menu_item_x1, menu_item_x2, y, 8);

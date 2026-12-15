@@ -219,7 +219,6 @@ uint8_t UI_MENU_CategoryItemCount(uint8_t cat);
 
 extern const uint8_t FIRST_HIDDEN_MENU_ITEM;
 extern const uint8_t MenuListId[];
-extern const char    MenuListName[][MENU_NAME_SIZE];
 
 #ifdef ENABLE_K10
 extern const char            gSubMenu_TXP[4][6];

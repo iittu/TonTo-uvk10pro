@@ -130,7 +130,7 @@ static void draw(void)
     put_t(b,T_FM);
 #ifdef ENABLE_K10_ZH
     if (!LCD_IS_ENGLISH) {
-    A->print_normal(b,2,0,0); /* title occupies the first 12 pixels */
+    A->ui_text_at(b,2,0,0,6); /* title occupies the first 12 pixels */
     } else
 #endif
     {

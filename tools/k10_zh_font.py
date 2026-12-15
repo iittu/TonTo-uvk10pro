@@ -1,9 +1,9 @@
-"""Regenerate the compact LCD subset from the Dondji 12 px Chinese font."""
+"""Regenerate the compact LCD subset from Olafi's 11x12 losehu GB2312 font."""
 import argparse
 import ast
+import hashlib
 from pathlib import Path
 import re
-import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,38 +37,41 @@ def generate(archive):
         if isinstance(node, ast.Dict):
             strings.extend(ast.literal_eval(node).values())
     chars = sorted({c for s in strings for c in s if ord(c) >= 128}, key=lambda c: c.encode("gb2312"))
-    # Dondji v2 stores 1372 glyphs followed by (Unicode, word offset) pairs.
-    raw = (archive/"docs/font/cn_font.bin").read_bytes()
-    n = 1372
-    glyphs = {}
-    for i in range(n):
-        idx, cp = struct.unpack_from("<HH",raw,24*n+4*i)
-        glyphs[chr(cp)] = struct.unpack_from("<12H",raw,idx*2)
-    missing = set(chars) - glyphs.keys()
-    bdf = (archive/"App/bdf/wenquanyi_9pt.bdf").read_text()
-    for block in bdf.split("STARTCHAR ")[1:]:
-        cp = int(re.search(r'^ENCODING ([-\d]+)',block,re.M)[1])
-        if cp < 0 or chr(cp) not in missing: continue
-        rows = re.search(r'BITMAP[ \t]*\n(.*?)ENDCHAR',block,re.S)[1].split()
-        glyphs[chr(cp)] = ([int(x,16) for x in rows] + [0]*12)[:12]
-    out = ["/* Dondji WenQuanYi 9pt glyph subset. See fonts/k10-zh/NOTICE.txt. */",
+    raw = (archive / "App/ui/fonts/losehu/gb2312.dat").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "6b5df8b47b2aaa4c44067c6b4ad854edb4526c8ef4f8c41975b9ac2be3440c87":
+        raise ValueError("Expected the Olafi losehu GB2312 bitmap documented in fonts/k10-zh/NOTICE.txt")
+    ascii_source = (archive / "App/ui/fonts/losehu/ascii.inc").read_text()
+    ascii_rows = ascii_source.split("gOlafiAscii[94][5] = {\n", 1)[1].split("};", 1)[0]
+    assert len(re.findall(r"0x[0-9A-Fa-f]{2}", ascii_rows)) == 94 * 5
+    (ROOT / "App/ui/fonts/k10-zh/ascii.inc").write_text(
+        "/* Dual Tachyon and losehu contributors. SPDX-License-Identifier: Apache-2.0 */\n"
+        "/* Olafi small ASCII subset for TonTo. See NOTICE.txt. */\n" + ascii_rows)
+    out = ["/* Olafi / losehu 11x12 subset in K10Font row format. See fonts/k10-zh/NOTICE.txt. */",
            "static const uint16_t zh_keys[] = {"]
     for i in range(0,len(chars),10):
         out.append("    "+", ".join("0x"+c.encode("gb2312").hex() for c in chars[i:i+10])+",")
     out += ["};", "static const uint8_t zh_rows[][18] = {"]
     for c in chars:
-        assert any(glyphs[c]), c
-        # Store the 12 visible bits of each row, two rows in three bytes.
-        packed = []
-        rows = glyphs[c]
-        for a, b in zip(rows[::2], rows[1::2]):
-            packed.extend(((a >> 8), (a & 0xf0) | (b >> 12), (b >> 4) & 0xff))
+        lead, trail = c.encode("gb2312")
+        if lead < 0xb0 or (lead == 0xd7 and trail > 0xf9):
+            raise ValueError(f"Missing GB2312 Han glyph for {c}")
+        # losehu stores 132 consecutive bits per character, least significant
+        # bit first. Skip the five unassigned codes at the end of level 1.
+        index = (lead - 0xb0) * 94 + trail - 0xa1 - (5 if lead >= 0xd8 else 0)
+        bits = 0
+        for row in range(12):
+            for col in range(11):
+                at = 132 * index + 11 * row + col
+                bits = (bits << 1) | ((raw[at // 8] >> (at % 8)) & 1)
+            bits <<= 1  # blank twelfth column, same record size as K10Font 1.1
+        assert bits, c
+        packed = bits.to_bytes(18, "big")
         out.append("    {"+", ".join(f"0x{n:02x}" for n in packed)+"}, /* "+c+" */")
     out += ["};",""]
     (ROOT/"App/ui/k10_zh_font.inc").write_text("\n".join(out))
-    print(f"{len(chars)} Dondji glyphs ({len(missing)} from the matching 9pt BDF)")
+    print(f"{len(chars)} Olafi / losehu glyphs")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dondji_checkout", type=Path)
-    generate(parser.parse_args().dondji_checkout)
+    parser.add_argument("olafi_checkout", type=Path)
+    generate(parser.parse_args().olafi_checkout)

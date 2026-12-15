@@ -55,6 +55,8 @@ def overlay(firmware, app, cold_reopen=False, shortcut=False):
                 "app_set_af", "SYSTEM_DelayMs", "app_cfg_save", "ST7565_BlitFullScreen",
                 "ST7565_BlitScreen"):
         r.hook(sym, lambda *_: None)
+    if "ZH_Draw" in r.sym:
+        r.hook("ZH_Draw", lambda *_: None)  # text pixels are checked in k10_zh_ui.py
     status = r.sym["gStatusLine"]
     r.cpu.mem_write(r.sym["gBatteryVoltageAverage"], (763).to_bytes(2, "little"))
     r.call("app_draw_battery")
@@ -124,7 +126,7 @@ def patch_loader(firmware):
         assert 0 <= off <= len(payload) - n
         reads.append((off, n))
         r.cpu.mem_write(buf, payload[off:off+n])
-    r.hook("ReadBufferRaw.lto_priv.0", read)
+    r.hook("ReadBufferRaw" if "ReadBufferRaw" in r.sym else "ReadBufferRaw.lto_priv.0", read)
     r.hook("WaitWIP.lto_priv.0", lambda *_: None)
     def result(value):
         r.cpu.reg_write(REGS[0], value)

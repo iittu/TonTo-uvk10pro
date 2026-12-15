@@ -60,7 +60,7 @@ extern const uint8_t gFont3x5[96][3];
 #define FONT_SMALL_WIDTH       6u
 #ifdef ENABLE_K10
 #include "ui/language.h"
-#define FONT_SMALL_PITCH       LCD_TEXT(7u,6u)    /* stock K10 font: 5 px glyph + 1 */
+#define FONT_SMALL_PITCH       LCD_TEXT(7u,6u)    /* Chinese text uses 5 px ASCII + 1 */
 extern const uint8_t gFontSmallK10[95][5];
 #else
 #define FONT_SMALL_PITCH       (FONT_SMALL_WIDTH + 1u)

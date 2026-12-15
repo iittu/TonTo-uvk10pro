@@ -29,7 +29,7 @@
 #include "misc.h"
 #include "settings.h"
 
-static const char gUiText[UI_TEXT_COUNT][UI_TEXT_SIZE] FW_ASSET = {
+static const char gUiText[UI_TEXT_COUNT][LCD_LABEL_STORAGE(UI_TEXT_SIZE)] FW_ASSET = {
     [UI_TEXT_VFO_NORMAL]           = "",
     [UI_TEXT_VFO_BUSY]             = LCD_LABEL(L_BUSY, "BUSY", "占用"),
     [UI_TEXT_VFO_BAT_LOW]          = LCD_LABEL(L_BAT_LOW, "BAT LOW", "电压低"),
@@ -75,7 +75,7 @@ void UI_LoadText(char *buffer, uint32_t size, UI_Text_t text)
         return;
     }
 
-    FW_ASSETS_ReadStr(buffer, gUiText[text], MIN(size, sizeof(gUiText[0])));
+    FW_ASSETS_ReadStr(buffer, gUiText[text], MIN(size, UI_TEXT_SIZE));
 }
 
 
@@ -112,7 +112,7 @@ void UI_PrintStringBuffer(const char *pString, uint8_t *buffer, const uint8_t *f
 #else
     if (!LCD_IS_ENGLISH)
 #endif
-    {                                   /* normal: the stock K10 font, 6 px pitch */
+    {                                   /* normal: five ink columns, 6 px pitch */
     for (size_t i = 0; i < Length; i++) {
         const uint8_t c = (uint8_t)pString[i];
         if (c > ' ' && c <= 127)
@@ -207,7 +207,7 @@ void UI_PrintStringSmall(const char *pString, uint8_t Start, uint8_t End, uint8_
     if (ZH_HasText(pString)) {
         unsigned x = Start % LCD_WIDTH, page = Line + Start / LCD_WIDTH;
         if (page >= FRAME_LINES) return;
-        ZH_Draw(pString, x, End, MIN(page * 8u, FRAME_LINES * 8u - 12u), char_spacing);
+        ZH_DrawSmall(pString, x, End, page * 8u, char_spacing);
         return;
     }
 #endif
@@ -238,7 +238,7 @@ void UI_PrintStringSmallNormal(const char *pString, uint8_t Start, uint8_t End, 
 
 void UI_PrintStringSmallNormalInverse(const char *pString, uint8_t Start, uint8_t End, uint8_t Line)
 {
-    // First draw the string normally
+    if (Start >= LCD_WIDTH || Line >= FRAME_LINES) return;
     UI_PrintStringSmallNormal(pString, Start, End, Line);
 
     // Now invert the framebuffer bits for the rendered area
@@ -246,7 +246,7 @@ void UI_PrintStringSmallNormalInverse(const char *pString, uint8_t Start, uint8_
 
     uint8_t x_start = Start;
 #ifdef ENABLE_K10_ZH
-    uint8_t x_end = MIN(Start + ZH_Width(pString, char_width) + 1u, LCD_WIDTH - 1u);
+    uint8_t x_end = MIN(Start + ZH_WidthSmall(pString, char_width) + 1u, LCD_WIDTH - 1u);
 #else
     uint8_t x_end = Start + (strlen(pString) * char_width) + 1;
 #endif
@@ -254,13 +254,16 @@ void UI_PrintStringSmallNormalInverse(const char *pString, uint8_t Start, uint8_
     if (End != 0 && x_end > End)
         x_end = End;
 
-    //gFrameBuffer[Line][x_start - 2] ^= 0x3E;
-    gFrameBuffer[Line][x_start - 1] ^= 0x7F;
-    //gFrameBuffer[Line][x_start - 1] ^= 0xFF;
+    if (x_start) gFrameBuffer[Line][x_start - 1] ^= 0x7F;
+    bool extend_up = Line > 0;
+#ifdef ENABLE_K10_ZH
+    /* An eight-pixel Chinese badge occupies exactly one LCD page. */
+    extend_up = extend_up && !ZH_HasText(pString);
+#endif
     for (uint8_t x = x_start; x < x_end; x++)
     {
         gFrameBuffer[Line][x] ^= 0xFF;
-        gFrameBuffer[Line - 1][x] ^= 0x80;
+        if (extend_up) gFrameBuffer[Line - 1][x] ^= 0x80;
     }
     //gFrameBuffer[Line][x_end + 0] ^= 0xFF;
     gFrameBuffer[Line][x_end + 0] ^= 0x7F;
@@ -387,7 +390,7 @@ static void sort(int16_t *a, int16_t *b)
                                     bool statusbar, bool fill) {
 #ifdef ENABLE_K10_ZH
       if (ZH_HasText(pString)) {
-          if (!statusbar) ZH_Draw(pString, x, 0, MIN(y, FRAME_LINES * 8u - 12u), 6);
+          if (!statusbar) ZH_DrawSmall(pString, x, 0, y & ~7u, 6);
           return;
       }
 #endif

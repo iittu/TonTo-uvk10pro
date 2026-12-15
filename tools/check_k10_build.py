@@ -76,6 +76,8 @@ def inspect_build(build=ROOT / "build/K10"):
                 sha256=hashlib.sha256(image).hexdigest(), apps=apps)
     if zh:
         report["font"] = inspect_app(build / "K10Font.app")
+        if (app_dir / "BroadcastFM.app").is_file():
+            apps.append(inspect_app(app_dir / "BroadcastFM.app", CAPABILITIES | 0x380))
     return report
 
 

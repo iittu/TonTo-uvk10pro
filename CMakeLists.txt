@@ -13,7 +13,7 @@ endif()
 # Enable compile command to ease indexing with e.g. clangd
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
-project(TonTo VERSION 1.0.2)
+project(TonTo VERSION 1.0.3)
 message("Build type: " ${CMAKE_BUILD_TYPE})
 
 enable_language(C ASM)

@@ -998,9 +998,12 @@ const uint8_t gFontSmallBoldPacked[FONT_SMALL_PACKED_SIZE] =
 //#endif
 
 #ifdef ENABLE_K10
-/* UV-K10 Pro stock small font (external flash 0x0562FB, 8.02.16): 5 columns
- * of 8 rows per glyph, drawn at a 6 px pitch; '!'..'~' and 0x7F = degree. */
+/* Five ink columns plus a gap. Keep the K10 degree sign at 0x7F. */
 const uint8_t gFontSmallK10[95][5] = {
+#ifdef ENABLE_K10_ZH
+#include "ui/fonts/k10-zh/ascii.inc"
+#else
+    /* UV-K10 Pro stock small font (external flash 0x0562FB, 8.02.16). */
     {0x00, 0x00, 0x2F, 0x00, 0x00},  /* ! */
     {0x00, 0x07, 0x00, 0x07, 0x00},  /* " */
     {0x14, 0x7F, 0x14, 0x7F, 0x14},  /* # */
@@ -1095,6 +1098,7 @@ const uint8_t gFontSmallK10[95][5] = {
     {0x00, 0x00, 0x7F, 0x00, 0x00},  /* | */
     {0x00, 0x41, 0x36, 0x08, 0x00},  /* } */
     {0x08, 0x04, 0x08, 0x10, 0x08},  /* ~ */
+#endif
     {0x00, 0x07, 0x05, 0x07, 0x00},  /* deg */
 };
 #endif

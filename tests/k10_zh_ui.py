@@ -1,11 +1,10 @@
-"""Replay K10 Chinese screen drawing. Pass the Chinese build and a Dondji checkout."""
+"""Replay the bilingual K10 UI against the original Olafi / losehu glyphs."""
 import argparse
 from pathlib import Path
 import re
 import struct
 
 from k10_panel_elf import Radio, REGS, SCRATCH, layout
-from elftools.elf.elffile import ELFFile
 
 
 def hook_raw_read(r, handler):
@@ -81,12 +80,15 @@ def screens(build, nor):
     r.call("UI_MENU_BuildView")
     byte("gMenuCursor", r.call("UI_MENU_GetViewPos", lang_id))
     assert r.call("UI_MENU_GetCurrentMenuId") == lang_id
-    for value in (1, 0):
+    language_frames = {}
+    for value in (1, 0, 1, 0):
         r.cpu.mem_write(r.sym["gSubMenuSelection"], struct.pack("<i",value))
         r.call("MENU_AcceptSetting")
         assert r.byte("gK10English") == value and r.byte("gRequestSaveSettings")
         r.call("MENU_ShowCurrentSetting")
         r.call("UI_DisplayMenu")
+        # Switching back must reproduce the whole frame, with no residual pixels.
+        assert language_frames.setdefault(value, r.frame()) == r.frame()
         yield ("language-en" if value else "language-zh"), r.frame()
 
     off, size, channel, dual = layout(build, ["offsetof(__typeof__(gEeprom),VfoInfo)", "sizeof(VFO_Info_t)",
@@ -104,17 +106,92 @@ def screens(build, nor):
         r.call("UI_DisplayStatus.part.0")
         yield "main-" + lang, r.frame()
 
-    # Compare all 144 pixels with Dondji's shipped glyph, without scaling.
-    r.call("UI_DisplayClear")
-    r.call("UI_PrintString",r.put(0,"中"),0,0,1,8)
-    frame = r.frame()
-    idx = next(i for i in range(1372) if struct.unpack_from("<H",nor,32928+4*i+2)[0] == ord("中"))
-    offset, = struct.unpack_from("<H",nor,32928+4*idx)
-    rows = struct.unpack_from("<12H",nor,2*offset)
-    for y,row in enumerate(rows):
-        for x in range(12):
-            py = 18+y
-            assert bool(frame[(py//8)*128+x] & (1<<(py%8))) == bool(row & (0x8000>>x))
+    # Compare all F4 indicators and the full frequency bitmap in both languages.
+    # Only the name and the one-pixel gutter above the frequency may change.
+    name_mode, mode_offset = layout(build, ["MDF_NAME_FREQ",
+        "offsetof(__typeof__(gEeprom),CHANNEL_DISPLAY_MODE)"])
+    r.cpu.mem_write(ee + mode_offset, bytes([name_mode]))
+    for i, freq in enumerate((43880000, 14550000)):
+        r.nor[i * 16:(i + 1) * 16] = struct.pack("<I", freq) + bytes(12)
+        r.nor[0x8000 + i * 2:0x8002 + i * 2] = bytes(2)
+        r.call("RADIO_InitInfo", ee + off + i * size, i, freq)
+        r.cpu.mem_write(ee + channel + i * 2, struct.pack("<H", i))
+    r.call("RADIO_SelectVfos")
+    for lang, flag in (("en", 1), ("zh", 0)):
+        byte("gK10English", flag)
+        def draw_names(names):
+            for i, name in enumerate(names):
+                r.nor[0x4000+i*16:0x4010+i*16] = name.encode("gb2312").ljust(16, b"\0")
+            r.call("UI_DisplayMain")
+            r.call("UI_DisplayStatus.part.0")
+            return r.frame()
+        plain = draw_names(("A", "B"))
+        frame = draw_names(("通透无线电", "A中继台01"))
+        for page in range(8):
+            row = slice(page*128, (page+1)*128)
+            if page in (1, 5):
+                assert frame[row][36:85] != plain[row][36:85]
+                assert frame[row][:36] == plain[row][:36] and frame[row][85:] == plain[row][85:]
+            elif page in (2, 6):
+                freq = plain[row][36:105]
+                assert any(freq) and max(freq) < 128
+                assert frame[row] == plain[row][:36] + bytes(c << 1 for c in freq) + plain[row][105:]
+            else:
+                assert frame[row] == plain[row], (lang, page)
+        yield "main-dual-name-" + lang, frame
+
+    # Walk the full list, including the hidden entries, without changing settings.
+    all_cat, name_id = layout(build, ["CAT_ALL", "MENU_MEM_NAME"])
+    byte("gMenuCategory", all_cat)
+    byte("gF_LOCK", 1)
+    r.call("UI_MENU_BuildView")
+    for i in range(r.byte("gMenuListCount")):
+        byte("gMenuCursor", i)
+        r.call("MENU_ShowCurrentSetting")
+        r.call("UI_DisplayMenu")
+        body = r.frame()[128:]
+        assert all(body[page*128+48] == 255 for page in range(7))
+        for y in (12, 13, 14, 27, 28, 29):
+            assert not any(c & (1 << (y%8)) for c in body[y//8*128:y//8*128+48]), (i, y)
+        assert any(body[2*128+9:2*128+45]), i
+    byte("gMenuCursor", r.call("UI_MENU_GetViewPos", name_id))
+    assert r.call("UI_MENU_GetCurrentMenuId") == name_id
+    byte("gIsInSubMenu", 1)
+    r.cpu.mem_write(r.sym["gSubMenuSelection"], bytes(4))
+    r.cpu.mem_write(r.sym["edit"], "A中继台012".encode("gb2312") + b"\0")
+    for i in range(10):
+        r.cpu.mem_write(r.sym["edit_index"], struct.pack("<i", i))
+        r.call("UI_DisplayMenu")
+        row = r.frame()[4*128:5*128]
+        assert not any(c & 0x10 for c in row[50:])
+        assert [x for x in range(50,128) if row[x] & 0x40] == list(range(59+6*i,62+6*i))
+    yield "channel-name-editor", r.frame()
+    byte("gIsInSubMenu", 0)
+    byte("gF_LOCK", 0)
+
+    # These fixed-size badges sit on consecutive lines and on the last LCD page.
+    scan, list_id, mix = layout(build, ["CAT_SCAN", "MENU_S_LIST", "SCAN_LIST_MODE_MIX"])
+    byte("gMenuCategory", scan)
+    r.call("UI_MENU_BuildView")
+    byte("gMenuCursor", r.call("UI_MENU_GetViewPos", list_id))
+    assert r.call("UI_MENU_GetCurrentMenuId") == list_id
+    r.cpu.mem_write(r.sym["gSubMenuSelection"], struct.pack("<i", mix))
+    r.call("UI_DisplayMenu")
+    summary = r.frame()
+    assert any(summary[7*128+50:]) and not any(summary[6*128+50:7*128])
+    yield "scan-mix", summary
+    byte("gScanMixEditorActive", 1)
+    r.cpu.mem_write(r.sym["gScanMixEditorMask"], b"\xff"*4)
+    r.call("UI_DisplayMenu")
+    editor = r.frame()
+    for page in range(1, 8):
+        badge = editor[page*128+115:page*128+126]
+        if 2 <= page <= 6:
+            assert badge == editor[2*128+115:2*128+126] and any(badge)
+        else:
+            assert not any(badge)
+    yield "scan-editor", editor
+    byte("gScanMixEditorActive", 0)
 
     # UV CPS stores GB2312 names. Keep complete characters even when the
     # 10-byte field ends halfway through the next one.
@@ -158,6 +235,67 @@ def screens(build, nor):
         if length in (9,67): yield f"aprs-{length}",frame
 
 
+def verify_glyphs(build, raw, chars, legacy):
+    r = Display(build, raw)
+    assert r.byte("font_pack_ready") and not r.byte("gK10English")
+    # Six-pixel mixed ASCII cells have five ink columns and a blank gutter.
+    for code in range(33, 127):
+        r.call("UI_DisplayClear")
+        r.call("ZH_DrawSmall", r.put(0, chr(code)*2), 0, 0, 0, 6)
+        glyph = bytes(r.cpu.mem_read(r.sym["gFontSmallK10"] + (code-33)*5, 5))
+        assert any(glyph) and max(glyph) < 128
+        assert r.frame()[128:140] == (glyph + bytes(1))*2
+    for ch in chars:
+        high, low = ch.encode("gb2312")
+        index = (high - 0xb0) * 94 + low - 0xa1 - (5 if high >= 0xd8 else 0)
+        r.call("UI_DisplayClear")
+        r.call("UI_PrintString", r.put(0, ch), 0, 0, 1, 8)
+        frame = r.frame()
+        small = bytearray(8)
+        for y in range(12):
+            for x in range(11):
+                bit = index*132 + y*11 + x
+                pixel = bool(raw[bit // 8] & (1 << (bit % 8)))
+                py = 18 + y
+                assert bool(frame[py//8*128+x] & (1 << (py%8))) == pixel, (ch,x,y)
+                if pixel:
+                    small[x*2//3] |= 1 << (y*2//3)
+            assert not (frame[py//8*128+11] & (1 << (py%8))), ch
+        r.call("UI_DisplayClear")
+        r.call("UI_PrintStringSmallNormal", r.put(0, ch*2), 0, 0, 6)
+        assert r.frame()[128:] == bytes(768) + (small + bytes(1))*2 + bytes(110), ch
+
+    # Exercise the bounds using the actual resident drawing functions.
+    for font in ([None, legacy] if legacy else [None]):
+        if font:
+            install_font(r, font)
+            r.call("ZH_RefreshLanguage")
+            assert r.byte("font_pack_ready") and not r.byte("gK10English")
+        for line in range(7):
+            for draw in ("UI_PrintStringSmallBold", "UI_PrintStringSmallNormal"):
+                r.call("UI_DisplayClear")
+                r.call(draw, r.put(0, "通透A中1"), 50, 99, line)
+                body = r.frame()[128:]
+                start = 128*line + 50
+                assert any(body[start:start+50])
+                assert not any(body[:start] + body[start+50:]), (line,draw)
+        for draw, width, height in (("ZH_Draw",11,12), ("ZH_DrawSmall",8,8)):
+            r.call("UI_DisplayClear")
+            r.call(draw, r.put(0, "中中"), 128-width, 127, 56-height, 6)
+            assert any(r.frame()[128:]), draw
+            r.call("UI_DisplayClear")
+            r.call(draw, r.put(0, "中"), 129-width, 127, 56-height, 6)
+            r.call(draw, r.put(0, "中"), 0, 127, 57-height, 6)
+            assert not any(r.frame()[128:]), draw
+
+    # Reject a mismatched pair of CRCs or an uncommitted overlay.
+    for offset in (12, 18, 62):
+        install_font(r, build)
+        r.nor[0x1fc000 + offset] ^= 1
+        r.call("ZH_RefreshLanguage")
+        assert not r.byte("font_pack_ready") and r.byte("gK10English")
+
+
 def verify_language_storage(build):
     class SettingsRadio(Radio):
         def write(self, addr, buf, size, append):
@@ -198,6 +336,10 @@ def verify_language_storage(build):
             r.cpu.mem_write(r.sym["gFrameBuffer"], bytes(896))
             r.call("ZH_Draw", SCRATCH, 0, 0, 0, 6)
             assert r.cpu.mem_read(r.sym["gFrameBuffer"] + 6, 1)[0] == 0xff
+            r.call("UI_DisplayClear")
+            r.call("UI_PrintStringSmallNormal", SCRATCH, 1, 0, 6)
+            body = r.cpu.mem_read(r.sym["gFrameBuffer"], 896)
+            assert any(body[-128:]) and not any(body[:-128])
             install_font(r, build)
             r.call("APP_NotifySlotChanged")
             assert r.byte("font_pack_ready") == 1
@@ -316,13 +458,15 @@ def verify_packages(build):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("build",type=Path)
-    p.add_argument("dondji",type=Path)
+    p.add_argument("olafi",type=Path)
+    p.add_argument("--legacy",type=Path,help="Directory containing K10Font.app from v1.0.2")
     p.add_argument("--frames",type=Path)
     args = p.parse_args()
-    nor = (args.dondji/"docs/font/cn_font.bin").read_bytes()
+    nor = (args.olafi/"App/ui/fonts/losehu/gb2312.dat").read_bytes()
     font = (Path(__file__).resolve().parents[1] / "App/ui/k10_zh_font.inc").read_text()
     chars = re.findall(r'/\* (.) \*/', font)
     verify_packages(args.build)
+    verify_glyphs(args.build, nor, chars, args.legacy)
     frames = dict(screens(args.build,nor))
     for app in ("SystemInfo","SWRadio","BroadcastFM"):
         frames[app] = app_screen(args.build,nor,app)
@@ -339,4 +483,4 @@ if __name__ == "__main__":
         if args.frames:
             args.frames.mkdir(parents=True,exist_ok=True)
             (args.frames/(name+".lcd")).write_bytes(image)
-    print(f"{len(chars)} Dondji glyphs, packaged labels, menu rendering and APRS boundaries passed")
+    print(f"{len(chars)} Olafi glyphs, compact rows, bilingual dual VFO, menu and APRS boundaries passed")

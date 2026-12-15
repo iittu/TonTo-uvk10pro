@@ -252,7 +252,12 @@ static void draw(void)
     o = put(o, g.c.mode == M_AM ? kBwAm[g.c.bw[0]] : isSsb() ? kBwSsb[g.c.bw[1]] : "-");
     o = put(o, g.edit == EDIT_STEP ? LCD_STR(" >ST ", "  >步进") : LCD_STR("  ST ", "  步进"));
     stepText(o, kStep[si()][g.c.step[si()]]);
-    A->print_normal(b, 0, 127, LCD_TEXT(4,3));
+#ifdef ENABLE_K10_ZH
+    if (!LCD_IS_ENGLISH)
+        A->ui_text_at(b, 0, 127, 24, 6);
+    else
+#endif
+        A->print_normal(b, 0, 127, 4);
     drawRsq(false);
     A->blit_full();
 }

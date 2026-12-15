@@ -159,6 +159,17 @@ void K10_APRS_Service(void)
     (void)beacon_due(false);
 }
 
+static void draw_editor_title(const char *title)
+{
+#ifdef ENABLE_K10_ZH
+    if (!LCD_IS_ENGLISH) {
+        ZH_Draw(title, 0, 127, 0, 6);
+        return;
+    }
+#endif
+    UI_PrintStringSmallBold(title, 0, 127, 0);
+}
+
 static const char *edit_position(void)
 {
     char lat[9], lon[10];
@@ -172,7 +183,7 @@ static const char *edit_position(void)
         if (column >= (cursor < 6 ? 4u : 5u)) column++;
         char *field = cursor < 6 ? lat : lon;
         UI_DisplayClear();
-        UI_PrintStringSmallBold(LCD_STR("Saved position", "保存位置"), 0, 127, 0);
+        draw_editor_title(LCD_STR("Saved position", "保存位置"));
         /* Use native ASCII glyphs and a separate caret row at the active digit. */
         unsigned pitch = LCD_TEXT(7,6);
         UI_PrintStringSmallNormal(lat, 2, 0, 2);
@@ -276,7 +287,7 @@ static bool edit_text(const char *title, char *text, unsigned limit, const char 
     ST7565_BlitStatusLine();
     for (;;) {
         UI_DisplayClear();
-        UI_PrintStringSmallBold(title, 0, 127, 0);
+        draw_editor_title(title);
         unsigned first_row = 0;
 #ifdef ENABLE_K10_ZH
         if (!LCD_IS_ENGLISH && n >= 54)

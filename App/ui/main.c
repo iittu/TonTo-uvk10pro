@@ -305,7 +305,7 @@ static void UI_MAIN_DrawScanListName(void)
 
     // Manual formatting instead of snprintf: much smaller on a divide-less M0 core
     UI_LoadText(text, sizeof(text), UI_TEXT_SCAN_LIST);
-    char *p = text + 10;                     // sizeof("SCAN LIST ") - 1
+    char *p = text + strlen(text);  // localized prefix
 
     if (scan_list == SCAN_LIST_MODE_MIX) {
         *p++ = 'M'; *p++ = 'I'; *p++ = 'X';
@@ -2093,12 +2093,16 @@ void UI_DisplayMain(void)
                             else
                             {
                                 sprintf(String, "%03u.%05u", frequency / 100000, frequency % 100000);
+                                UI_PrintStringSmallNormal(String, 36, 0, line + 1);
 #ifdef ENABLE_K10_ZH
-                                if (chinese_name)
-                                    GUI_DisplaySmallest(String, 36, line * 8u + 12u, false, true);
-                                else
+                                /* Leave one blank scanline under an 8-pixel name. The
+                                 * F4 and K10 frequency digits each use seven rows. */
+                                if (chinese_name) {
+                                    const unsigned end = 36 + strlen(String) * FONT_SMALL_PITCH;
+                                    for (unsigned x = 36; x < end; ++x)
+                                        gFrameBuffer[line + 1][x] <<= 1;
+                                }
 #endif
-                                UI_PrintStringSmallNormal(String, 32 + 4, 0, line + 1);
                             }
 #else                           // show the channel frequency below the channel number/name
                             sprintf(String, "%03u.%05u", frequency / 100000, frequency % 100000);

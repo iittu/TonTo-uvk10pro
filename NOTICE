@@ -93,7 +93,10 @@ board-specific limitations are described in README.md and docs/architecture.md.
 
 TonTo additions
 ---------------
-The K10 bilingual build uses a subset of the WenQuanYi Bitmap Song 9pt
-font from claychow/Dondji. See App/ui/fonts/k10-zh/NOTICE.txt.
+K10Font 1.3 and the compact ASCII font in the Chinese interface use Olafi's
+losehu resources. TonTo extracts and repacks the UI subset for slot 45,
+adapts the two glyph sizes to the F4 framebuffer, and retains compatibility
+with K10Font 1.1 (WenQuanYi Bitmap Song 9pt from claychow/Dondji).
+See App/ui/fonts/k10-zh/NOTICE.txt for the upstream credits and revisions.
 The resident APRS modem incorporates work from guanzi008/uv-k10pro-firmware.
 See App/app/k10_aprs.LICENSE for the MIT license and copyright notice.

@@ -1,5 +1,6 @@
-"""Package the Dondji glyph rows as a K10 data resource in overlay slot 45."""
+"""Package the Olafi / losehu glyph subset as a K10 data resource in overlay slot 45."""
 from pathlib import Path
+import hashlib
 import re
 import struct
 import subprocess
@@ -28,16 +29,22 @@ def pack(path):
         stub.write_bytes(code)
         data.write_bytes(assets)
         subprocess.run([sys.executable, ROOT/"App/apps/pack_app.py", stub, path,
-                        "--assets", data, "--name", "K10Font", "--ver", "1.1",
+                        "--assets", data, "--name", "K10Font", "--ver", "1.3",
                         "--api-min", "2", "--vma", "0x20000280"], check=True)
 
 if __name__ == "__main__":
     if sys.argv[1] == "--header":
         code, assets, keys = parts()
+        # K10Font 1.1 from TonTo v1.0.2 used the same 18-byte records.
+        # Accept its CRCs only while both the index and the slot split match.
+        index = code[-2*len(keys):]
+        legacy = (FIRST_GLYPHS == 210 and hashlib.sha256(index).hexdigest() ==
+                  "149c4bc80bdd69a8b35b1a131bbc91c80eb4d946acdc317b95884e6eaba715c0")
         Path(sys.argv[2]).write_text(f"#define ZH_FONT_FIRST {FIRST_GLYPHS}u\n"
              f"#define ZH_FONT_INDEX {len(code)-2*len(keys)}u\n"
              f"#define ZH_FONT_COUNT {len(keys)}u\n"
              "static const uint16_t zh_blocks[] = {" + ",".join(map(str,keys[::16])) + "};\n"
+             f"#define ZH_FONT_COMPAT_11 {int(legacy)}\n"
              f"#define ZH_FONT_CODE_CRC 0x{zlib.crc32(code):08x}u\n"
              f"#define ZH_FONT_ASSET_CRC 0x{zlib.crc32(assets)&65535:04x}u\n")
     else:

@@ -65,7 +65,10 @@ class Radio:
     def call(self, name, *args):
         for reg, value in zip(REGS, args):
             self.cpu.reg_write(reg, value)
+        # AAPCS places the fifth and subsequent word arguments on the stack.
         self.cpu.reg_write(UC_ARM_REG_SP, 0x20004000)
+        for i, value in enumerate(args[4:]):
+            self.cpu.mem_write(0x20004000 + 4*i, struct.pack("<I", value))
         self.cpu.reg_write(UC_ARM_REG_LR, RETURN | 1)
         self.cpu.emu_start(self.sym[name] | 1, RETURN, count=1_000_000)
         assert self.cpu.reg_read(UC_ARM_REG_PC) == RETURN, name
@@ -94,7 +97,7 @@ def layout(build, fields=None):
               "offsetof(VFO_Info_t, CHANNEL_SAVE)", "KEY_K10_VM", "offsetof(VFO_Info_t, StepFrequency)",
               "offsetof(VFO_Info_t, Band)", "GPIOA_BASE", "GPIOB_BASE", "offsetof(GPIO_TypeDef, BSRR)",
               "offsetof(GPIO_TypeDef, BRR)"]
-    src = '#include "py32f0xx.h"\n#include <stddef.h>\n#include "settings.h"\n#include "ui/menu.h"\n#include "driver/keyboard.h"\n'
+    src = '#include "py32f0xx.h"\n#include <stddef.h>\n#include "settings.h"\n#include "misc.h"\n#include "ui/menu.h"\n#include "driver/keyboard.h"\n'
     src += 'const unsigned vals[] __attribute__((section(".layout"))) = {' + ','.join(fields) + '};'
     with tempfile.TemporaryDirectory() as d:
         obj = Path(d) / "layout.o"
