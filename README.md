@@ -1,20 +1,22 @@
-# 通透 TonTo v1.0.3 · Quansheng UV-K10 Pro
+# 通透 TonTo v1.0.4 · Quansheng UV-K10 Pro
 
-[中文](#中文) · [English](#english) · [v1.0.3 source / 版本源码](https://github.com/iittu/TonTo-uvk10pro/tree/v1.0.3)
+[中文](#中文) · [English](#english) · [v1.0.4 source / 版本源码](https://github.com/iittu/TonTo-uvk10pro/tree/v1.0.4)
 
-**[下载 v1.0.3 固件包 / Download firmware ZIP](https://github.com/iittu/TonTo-uvk10pro/releases/download/v1.0.3/TonTo-v1.0.3-UV-K10-Pro.zip)** · [SHA-256 校验文件 / Checksums](https://github.com/iittu/TonTo-uvk10pro/releases/download/v1.0.3/SHA256SUMS.txt) · [中英双语发布说明 / Release notes](https://github.com/iittu/TonTo-uvk10pro/releases/tag/v1.0.3)
+**[下载 v1.0.4 固件包 / Download firmware ZIP](https://github.com/iittu/TonTo-uvk10pro/releases/download/v1.0.4/TonTo-v1.0.4-UV-K10-Pro.zip)** · [SHA-256 校验文件 / Checksums](https://github.com/iittu/TonTo-uvk10pro/releases/download/v1.0.4/SHA256SUMS.txt) · [中英双语发布说明 / Release notes](https://github.com/iittu/TonTo-uvk10pro/releases/tag/v1.0.4)
 
 **[在线选择 App、下载与刷写 / Configure, download and flash](https://iittu.github.io/TonTo-uvk10pro/)** · [K10 App 适配目录 / Porting notes](docs/k10-apps.md)
 
 ## 中文
 
-**Pager TX 1.1 本地测试版**　需同时更新 TonTo v1.0.4 主固件和 Pager TX。扩展频点需要单次确认，详见[使用说明](docs/pager.md)。下方在线链接对应已发布版本。
+**TonTo v1.0.4 · Pager TX 1.1**　升级前请备份配置和校准数据。先在[工作台](https://iittu.github.io/TonTo-uvk10pro/)更新主固件，正常开机后再[在线安装 Pager TX 1.1](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)。已有 BB Pager RX 1.0 可取消勾选，接收端无需重装。 [按键及频率范围](docs/pager.md)
 
-**[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)** · [传呼机按键与互通说明](docs/pager.md)　TonTo v1.0.3 正常开机连接 USB，点「安装所选 App 与字库」，无需重刷主固件。长按 6 打开应用列表。
+短按 PTT 预览并核对实际发射频率。若显示「有授权按MENU」，仅在已获授权时按 MENU，看到「按PTT单发」再按 PTT。预览 10 秒内有效，退出、超时或本次发送完成后需重新确认。
+
+已通过 ARM 模拟收发、频段边界和模拟串口安装读回测试。尚未验证实机射频性能及第三方传呼机互通。
 
 **通透（TonTo）** 是面向**带 GPS 和独立短波天线口的泉盛 UV-K10 Pro** 的社区固件。它以 **F4HWN Fusion v7.0.0** 为基础，沿用 f0c 的 K10 板级移植，将 F4 的双 VFO、分类菜单和 App 界面适配到 K10 的实体键盘、GPS、Si4732 收音芯片和 RGB 背光。TonTo 独立计版。开机版本栏和 SystemInfo 显示 TonTo 的版本，串口握手沿用 F4HWN v7.0.0 以兼容已有工具。
 
-**从旧版升级**　先刷写 v1.0.3 主固件，再正常开机，在[工作台的「安装 / 删除 App」](https://iittu.github.io/TonTo-uvk10pro/#apps)点击「安装所选 App 与字库」。不勾选 App 即可只更新 K10Font 1.3。使用短波或调频广播的用户可一起更新 SW Radio 1.5 和 BroadcastFM 1.3。
+**从旧版升级**　先刷写 v1.0.4 主固件，再正常开机，在[工作台的「安装 / 删除 App」](https://iittu.github.io/TonTo-uvk10pro/#apps)点击「安装所选 App 与字库」。不勾选 App 即可只更新 K10Font 1.3。使用短波或调频广播的用户可一起更新 SW Radio 1.5 和 BroadcastFM 1.3。
 
 ![通透 v1.0.3 中文界面，展示双守名称和频率、语言菜单、主屏、应用列表、系统信息、短波、调频广播与 APRS](docs/screenshots/ui-zh.png)
 
@@ -52,11 +54,11 @@
 
 ## English
 
-**[Install Pager TX and BB Pager RX](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)** on TonTo v1.0.3 in normal USB mode. Select “安装所选 App 与字库”. Hold 6 to open Apps. Keep BB Pager RX in the foreground and press 0 to enter the receiver ID. Use MENU on Pager TX to enter the same ID. On an authorized simplex FM channel, press PTT to preview, release and press again to transmit. Inbox contents are lost on exit.
+**[Install Pager TX 1.1](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)** after flashing TonTo v1.0.4. BB Pager RX 1.0 can stay installed. Press PTT to review the TX frequency. Where authorized, confirm the extended frequency with MENU and press PTT again within ten seconds. Confirmation expires after one attempt. Tested in emulation only.
 
 **TonTo (通透)** is community firmware for the **Quansheng UV-K10 Pro with GPS and a dedicated shortwave antenna connector**. It combines **F4HWN Fusion v7.0.0** and f0c’s K10 board port with support for the K10 keypad, GNSS receiver, Si4732 receiver and RGB backlight. TonTo has its own version number on the startup screen and in SystemInfo. The serial handshake retains the F4HWN v7.0.0 identity for compatibility with existing tools.
 
-**Upgrading**　Flash the v1.0.3 main image, boot normally, then use [App management](https://iittu.github.io/TonTo-uvk10pro/#apps) to install K10Font 1.3. An empty app selection updates only the font. If installed, update SW Radio to 1.5 and BroadcastFM to 1.3 in the same step.
+**Upgrading**　Flash the v1.0.4 main image, boot normally, then use [App management](https://iittu.github.io/TonTo-uvk10pro/#apps) to install K10Font 1.3. An empty app selection updates only the font. If installed, update SW Radio to 1.5 and BroadcastFM to 1.3 in the same step.
 
 ![TonTo v1.0.3 showing the F4 home screen, channel names, language, launcher, SystemInfo, shortwave, broadcast FM and APRS](docs/screenshots/ui-en.png)
 
