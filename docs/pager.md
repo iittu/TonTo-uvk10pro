@@ -1,12 +1,26 @@
 # TonTo 个人传呼机
 
+**[更新 Pager TX 1.2](https://iittu.github.io/TonTo-uvk10pro/?apps=pager_tx#apps)**　已运行 TonTo v1.0.4 的手台正常开机，连接 USB，点击「安装所选 App 与字库」。原槽升级，无需卸载或重刷主固件。发中文给 ADVISOR 时选「BP机」。没有拼音候选字时按 `1` 切换为「K5」或「配对」。发给 BB Pager RX 请选择「配对」。
+
 **[更新 BB Pager RX 1.1](https://iittu.github.io/TonTo-uvk10pro/?apps=pager_rx#apps)**　已运行 TonTo v1.0.4 的手台正常开机，连接 USB，点击「安装所选 App 与字库」。保留原传呼号和铃声设置，无需卸载、重刷主固件或更新 Pager TX。收到 K5 的中文传呼后，若仍显示为英文或符号，按 `1` 切换当前消息的中英文显示。
 
-**[安装收发两款 App](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)**　包含 Pager TX 1.1 和 BB Pager RX 1.1。旧版主固件请先备份配置和校准数据，再通过[工作台](https://iittu.github.io/TonTo-uvk10pro/)升级到 TonTo v1.0.4。
+**[安装收发两款 App](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)**　包含 Pager TX 1.2 和 BB Pager RX 1.1。旧版主固件请先备份配置和校准数据，再通过[工作台](https://iittu.github.io/TonTo-uvk10pro/)升级到 TonTo v1.0.4。
 
 已通过 ARM 模拟收发、频段边界和模拟串口安装读回测试。尚未验证实机射频性能及第三方传呼机互通。
 
-## Pager TX 1.1 单次发射确认
+## 中文发给哪种设备
+
+按 `*` 选到「BP机」，用拼音或按 `0` 选短语。没有拼音候选字时，按 `1` 在以下三种格式之间循环。切换保留草稿，选字过程中 `1` 仍用于选字。按 `PTT` 预览时检查顶部的格式，按 `EXIT` 可返回修改。重新打开 App 默认回到「BP机」格式。
+
+| 对方设备 | 屏幕显示 | 编码 |
+| --- | --- | --- |
+| 摩托罗拉 ADVISOR 等中文传呼机 | BP机 | 功能码 2，不加前缀 |
+| K5 LOSEHU133 或需要功能码 3 的接收端 | K5 | 功能码 3，不加前缀 |
+| Olafi、TonTo、Mooi 的 BB Pager RX 1.0 或 1.1 | 配对 | 功能码 2，保留旧版 `~` 前缀 |
+
+汉字按 GB2312 双字节编码，每个字节发送低 7 位。旧版中文模式在正文前添加了一个配对标记，部分汉显机把它当成第一个汉字的一半，后面的字就会错位。新版只在「配对」中保留该标记。三种格式的编码已通过 ARM 模拟验证，ADVISOR 实机显示仍待联测。
+
+## Pager TX 单次发射确认
 
 仅在获准的频率、地点、设备和业务范围内使用。接收机支持某频点或在手台上按下确认键，都不能代替发射许可。应用读取当前信道的实际发射频率，使用异频或中继设置时请核对屏幕顶部的数字。
 
