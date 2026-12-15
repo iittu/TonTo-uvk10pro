@@ -8,6 +8,8 @@
 
 ## 中文
 
+**[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)** · [传呼机按键与互通说明](docs/pager.md)　TonTo v1.0.3 正常开机连接 USB，点「安装所选 App 与字库」，无需重刷主固件。长按 6 打开应用列表。
+
 **通透（TonTo）** 是面向**带 GPS 和独立短波天线口的泉盛 UV-K10 Pro** 的社区固件。它以 **F4HWN Fusion v7.0.0** 为基础，沿用 f0c 的 K10 板级移植，将 F4 的双 VFO、分类菜单和 App 界面适配到 K10 的实体键盘、GPS、Si4732 收音芯片和 RGB 背光。TonTo 独立计版。开机版本栏和 SystemInfo 显示 TonTo 的版本，串口握手沿用 F4HWN v7.0.0 以兼容已有工具。
 
 **从旧版升级**　先刷写 v1.0.3 主固件，再正常开机，在[工作台的「安装 / 删除 App」](https://iittu.github.io/TonTo-uvk10pro/#apps)点击「安装所选 App 与字库」。不勾选 App 即可只更新 K10Font 1.3。使用短波或调频广播的用户可一起更新 SW Radio 1.5 和 BroadcastFM 1.3。
@@ -47,6 +49,8 @@
 **验证范围。** v1.0.3 的中英文切换、双守信道名、菜单和配套应用通过 ARM 仿真，尚未在实机复验。开发样机完成了短波与 FM 广播接收，并与运行 F4 v7 的 UV-K1 在 438.800 MHz 完成无亚音双向语音测试。v1.0.0 的双语构建已在样机写入，三个 App 和字库槽位逐字节回读通过，原厂校准与同机备份一致。APRS 编解码、手动位置和后台定时逻辑通过软件回环或 ARM 仿真。v1.0.2 的蓝牙握手修复已在 REDMI K90（Android 16、泉盛官方 App 1.2.0）上验证连接与读频，读频完成后 App 打开了信道列表。官方安卓 App 写频、APRS 空口收发和射频仪表指标仍待实机验收。
 
 ## English
+
+**[Install Pager TX and BB Pager RX](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)** on TonTo v1.0.3 in normal USB mode. Select “安装所选 App 与字库”. Hold 6 to open Apps. Keep BB Pager RX in the foreground and press 0 to enter the receiver ID. Use MENU on Pager TX to enter the same ID. On an authorized simplex FM channel, press PTT to preview, release and press again to transmit. Inbox contents are lost on exit.
 
 **TonTo (通透)** is community firmware for the **Quansheng UV-K10 Pro with GPS and a dedicated shortwave antenna connector**. It combines **F4HWN Fusion v7.0.0** and f0c’s K10 board port with support for the K10 keypad, GNSS receiver, Si4732 receiver and RGB backlight. TonTo has its own version number on the startup screen and in SystemInfo. The serial handshake retains the F4HWN v7.0.0 identity for compatibility with existing tools.
 
