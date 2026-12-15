@@ -245,7 +245,7 @@ __attribute__((section(".text.entry"))) void app_main(const app_api_t *a)
 {
     Message messages[HISTORY], *slots[HISTORY];
     char ui[BANK];
-    if (a->api_size < sizeof(*a) || !a->ui_text_at) return;
+    if (a->api_size < offsetof(app_api_t, pager_status) || !a->ui_text_at) return;
     for (unsigned i = 0; i < HISTORY; ++i)
         slots[i] = &messages[i];
     g.A = a;

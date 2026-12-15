@@ -8,6 +8,8 @@
 
 ## 中文
 
+**Pager TX 1.1 本地测试版**　需同时更新 TonTo v1.0.4 主固件和 Pager TX。扩展频点需要单次确认，详见[使用说明](docs/pager.md)。下方在线链接对应已发布版本。
+
 **[在线安装 Pager TX 和 BB Pager RX](https://iittu.github.io/TonTo-uvk10pro/?apps=pager#apps)** · [传呼机按键与互通说明](docs/pager.md)　TonTo v1.0.3 正常开机连接 USB，点「安装所选 App 与字库」，无需重刷主固件。长按 6 打开应用列表。
 
 **通透（TonTo）** 是面向**带 GPS 和独立短波天线口的泉盛 UV-K10 Pro** 的社区固件。它以 **F4HWN Fusion v7.0.0** 为基础，沿用 f0c 的 K10 板级移植，将 F4 的双 VFO、分类菜单和 App 界面适配到 K10 的实体键盘、GPS、Si4732 收音芯片和 RGB 背光。TonTo 独立计版。开机版本栏和 SystemInfo 显示 TonTo 的版本，串口握手沿用 F4HWN v7.0.0 以兼容已有工具。

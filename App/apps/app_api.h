@@ -544,6 +544,8 @@ typedef struct app_api {
     void (*ui_text_at)(const char *text, unsigned x, unsigned end, unsigned y, unsigned pitch);
     void (*sysinfo_collect)(struct sysinfo_state *, unsigned);
     const bool *fm_shortcut;
+    /* Query only. No state is stored and ordinary TX checks never consult this. */
+    uint8_t (*pager_status)(void);
 #endif
 } app_api_t;
 #define APP_API_SIZE_K10 424u
@@ -570,7 +572,7 @@ _Static_assert(offsetof(app_api_t, handoff) == 356u &&
                offsetof(app_api_t, tx_power) == 400u &&
                offsetof(app_api_t, gps_position) == 404u &&
 #if defined(ENABLE_K10) || defined(APP_K10)
-               offsetof(app_api_t, ui_english) == APP_API_SIZE_K10 && offsetof(app_api_t, fm_shortcut) == 436u && sizeof(app_api_t) == 440u,
+               offsetof(app_api_t, ui_english) == APP_API_SIZE_K10 && offsetof(app_api_t, fm_shortcut) == 436u && offsetof(app_api_t, pager_status) == 440u && sizeof(app_api_t) == 444u,
 #else
                sizeof(app_api_t) == 408u,
 #endif

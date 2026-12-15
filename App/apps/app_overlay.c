@@ -1493,6 +1493,29 @@ static void app_sysinfo_collect(struct sysinfo_state *state, unsigned operation)
     }
 }
 #endif
+#ifdef ENABLE_K10
+#include "pager/tx_policy.h"
+static bool pager_active;
+
+static uint8_t pager_status(void)
+{
+#ifndef ENABLE_K10_TX
+    return PAGER_DENIED;
+#else
+    const uint32_t f = gTxVfo->pTX->Frequency;
+    const uint8_t band = pager_band(f);
+    if (band == PAGER_PROTECTED) return band;
+    if (!pager_active || gTxVfo->Modulation != MODULATION_FM ||
+        gBatteryDisplayLevel == 0 || gBatteryDisplayLevel > 6 ||
+        SerialConfigInProgress() ||
+        (gTxVfo->BUSY_CHANNEL_LOCK && gCurrentFunction == FUNCTION_RECEIVE) ||
+        (gSetting_F_LOCK != F_LOCK_DEF && TX_freq_check(f)))
+        return PAGER_DENIED;
+    return band;
+#endif
+}
+#endif
+
 static const app_api_t app_api = {
     .abi_major        = APP_ABI_MAJOR,
     .api_level        = APP_API_LEVEL,
@@ -1614,6 +1637,7 @@ static const app_api_t app_api = {
     .tx_power            = app_tx_power,
     .gps_position        = app_gps_position,
 #ifdef ENABLE_K10
+    .pager_status     = pager_status,
     .fm_shortcut      = &fm_shortcut,
     .si_detect        = SI4732_Detect,
     .si_io            = SI4732_Io,
@@ -1778,7 +1802,13 @@ static uint8_t app_launch(uint8_t slot)
 
     app_entry_t entry = (app_entry_t)(((uint32_t)ws + h.entry_off) | 1u);
     app_cyc_base = APP_CYC_DIAGNOSTIC_START - SCHEDULER_Cycles();
+#ifdef ENABLE_K10
+    pager_active = app_name_is(h.name, "Pager TX");
+#endif
     entry(&app_api);
+#ifdef ENABLE_K10
+    pager_active = false;
+#endif
 
     /* A capture the app left open must not keep PA4 and the DAC. */
     app_af_capture_close();
