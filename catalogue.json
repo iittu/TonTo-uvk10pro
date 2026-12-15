@@ -1,6 +1,6 @@
 {
   "target": "UV-K10 Pro",
-  "commit": "6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff",
+  "commit": "efc05c3de7206d9f7dfca6aba1fd09721e31b524",
   "defaultApps": [],
   "features": {
     "scan-progress": "扫描进度条",
@@ -86,7 +86,7 @@
       "version": "0.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/acarsrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/acarsrx",
       "url": "files/1215c9af7617b39a2a182ddd9de96e324b0629f96f5bede4ead1749eee8793c9.app",
       "sha256": "1215c9af7617b39a2a182ddd9de96e324b0629f96f5bede4ead1749eee8793c9",
       "bytes": 4032
@@ -101,7 +101,7 @@
       "version": "0.4",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/afscope",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/afscope",
       "url": "files/56d6c218491908b33ab4f6c1f8bf0bde0606b96a6e6cb622c40b817b06781e6a.app",
       "sha256": "56d6c218491908b33ab4f6c1f8bf0bde0606b96a6e6cb622c40b817b06781e6a",
       "bytes": 5566
@@ -116,7 +116,7 @@
       "version": "0.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/afspectro",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/afspectro",
       "url": "files/87a3d480207db9e055d38317c6fc506096851683b68654a4762a4e56f6bc30b7.app",
       "sha256": "87a3d480207db9e055d38317c6fc506096851683b68654a4762a4e56f6bc30b7",
       "bytes": 4324
@@ -131,7 +131,7 @@
       "version": "0.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aisrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aisrx",
       "url": "files/b5cd4255efd3c3516f8a0656329f405e711c68a12718fefb40a425609136dde5.app",
       "sha256": "b5cd4255efd3c3516f8a0656329f405e711c68a12718fefb40a425609136dde5",
       "bytes": 4487
@@ -146,7 +146,7 @@
       "version": "0.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aprsdigi",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aprsdigi",
       "url": "files/2e951b85d8614b17c8909e515774ffd2fea2d2e11c75fca6efa36bfde8a9f8e8.app",
       "sha256": "2e951b85d8614b17c8909e515774ffd2fea2d2e11c75fca6efa36bfde8a9f8e8",
       "bytes": 3552
@@ -161,7 +161,7 @@
       "version": "1.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aprsedit",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aprsedit",
       "url": "files/a6effbafaf29c949b2766acb80434413ebe95fd81d13590aa3c01bc5c4a1439b.app",
       "sha256": "a6effbafaf29c949b2766acb80434413ebe95fd81d13590aa3c01bc5c4a1439b",
       "bytes": 7102
@@ -179,7 +179,7 @@
         "aprslinktx"
       ],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aprslink",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aprslink",
       "url": "files/c1058a067901428a694a830bfc6144baa92b8b0314400241786a3937c81bcb37.app",
       "sha256": "c1058a067901428a694a830bfc6144baa92b8b0314400241786a3937c81bcb37",
       "bytes": 7916
@@ -194,7 +194,7 @@
       "version": "0.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aprslinked",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aprslinked",
       "url": "files/1e11f2367cba151e6ea6e78a934bfc11c4f89ff09571a42fc48be26088f26cc8.app",
       "sha256": "1e11f2367cba151e6ea6e78a934bfc11c4f89ff09571a42fc48be26088f26cc8",
       "bytes": 7162
@@ -211,7 +211,7 @@
         "aprslinked"
       ],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aprslinktx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aprslinktx",
       "url": "files/f22da8ca0bb3a866d86bc0fe048b05f7802148050674849c84101898a4c58938.app",
       "sha256": "f22da8ca0bb3a866d86bc0fe048b05f7802148050674849c84101898a4c58938",
       "bytes": 6433
@@ -226,7 +226,7 @@
       "version": "1.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aprsrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aprsrx",
       "url": "files/f9ed753356e93cea94f8b83120b130af1f26b3ec8ac739366150b38f1244d34e.app",
       "sha256": "f9ed753356e93cea94f8b83120b130af1f26b3ec8ac739366150b38f1244d34e",
       "bytes": 7840
@@ -241,7 +241,7 @@
       "version": "1.9",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/aprstx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/aprstx",
       "url": "files/f7e5d4eec379eea3462dcd49a752c0f6b38b1e8eacb621fe8bc5f43d3bae812f.app",
       "sha256": "f7e5d4eec379eea3462dcd49a752c0f6b38b1e8eacb621fe8bc5f43d3bae812f",
       "bytes": 7321
@@ -256,7 +256,7 @@
       "version": "0.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/atisdscrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/atisdscrx",
       "url": "files/31d732e463c507bf02e020d518b4bd963ddde03a7bdd423f07c8804e50d290f1.app",
       "sha256": "31d732e463c507bf02e020d518b4bd963ddde03a7bdd423f07c8804e50d290f1",
       "bytes": 5522
@@ -271,7 +271,7 @@
       "version": "0.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/atisrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/atisrx",
       "url": "files/0cd98330f3324a7310ada4afaa1e2daa85c2ea7d931a8600bdee4c3d3fc6861b.app",
       "sha256": "0cd98330f3324a7310ada4afaa1e2daa85c2ea7d931a8600bdee4c3d3fc6861b",
       "bytes": 3492
@@ -286,7 +286,7 @@
       "version": "1.6",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/beacon",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/beacon",
       "url": "files/02a7dc9fd93bf9db9e07c7fa2ca555afdea85492891f2842c80d88a6cf69d17b.app",
       "sha256": "02a7dc9fd93bf9db9e07c7fa2ca555afdea85492891f2842c80d88a6cf69d17b",
       "bytes": 4107
@@ -301,7 +301,7 @@
       "version": "1.3",
       "deps": [],
       "beam": true,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/beam",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/beam",
       "url": "files/83d7ab4a9367d93bcc1589245e6a87ecedeb3053078226a98085c47116f26a69.app",
       "sha256": "83d7ab4a9367d93bcc1589245e6a87ecedeb3053078226a98085c47116f26a69",
       "bytes": 1404
@@ -316,7 +316,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/breakout",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/breakout",
       "url": "files/3f28a7d6535c38386dbcaa3e7aece5db0d43790dce23dc8831cb73211d7ec299.app",
       "sha256": "3f28a7d6535c38386dbcaa3e7aece5db0d43790dce23dc8831cb73211d7ec299",
       "bytes": 3043
@@ -331,7 +331,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cbskaner",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cbskaner",
       "url": "files/7159c19333107fbd6577f031a598f1c89b17c4218d52874c5ceebca741f9867e.app",
       "sha256": "7159c19333107fbd6577f031a598f1c89b17c4218d52874c5ceebca741f9867e",
       "bytes": 2116
@@ -346,7 +346,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/channelbook",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/channelbook",
       "url": "files/a3bb081777e566493b6bec9dfcebb790df3879363758c3ce5767be50d5e12477.app",
       "sha256": "a3bb081777e566493b6bec9dfcebb790df3879363758c3ce5767be50d5e12477",
       "bytes": 4946
@@ -361,7 +361,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/chscan",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/chscan",
       "url": "files/fb2bb0f5f9fc679bb1924b966714228bb70ee6888b823a13d1634d81553c9d07.app",
       "sha256": "fb2bb0f5f9fc679bb1924b966714228bb70ee6888b823a13d1634d81553c9d07",
       "bytes": 2480
@@ -376,7 +376,7 @@
       "version": "0.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cssfinder",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cssfinder",
       "url": "files/2610d63f08efc54d882f5a5490a7db4594597e953fc9e84dab4c90e31aa2b81a.app",
       "sha256": "2610d63f08efc54d882f5a5490a7db4594597e953fc9e84dab4c90e31aa2b81a",
       "bytes": 3274
@@ -391,7 +391,7 @@
       "version": "1.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cube3d",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cube3d",
       "url": "files/2360a1dc25580c361af00f6b1f03dabf5f097a1f8401f48323e2ba4f0f899889.app",
       "sha256": "2360a1dc25580c361af00f6b1f03dabf5f097a1f8401f48323e2ba4f0f899889",
       "bytes": 3744
@@ -406,7 +406,7 @@
       "version": "1.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwdecode",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwdecode",
       "url": "files/3d0d33acc294bc5c56927a40b7d5754b4693ef1f224f08793611406aab7cba54.app",
       "sha256": "3d0d33acc294bc5c56927a40b7d5754b4693ef1f224f08793611406aab7cba54",
       "bytes": 4651
@@ -421,7 +421,7 @@
       "version": "1.7",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwkeyer",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwkeyer",
       "url": "files/c7c6aaab37c760945d614a558e3487c352299d864ce9852b3ff08e2b6eb8c4db.app",
       "sha256": "c7c6aaab37c760945d614a558e3487c352299d864ce9852b3ff08e2b6eb8c4db",
       "bytes": 3935
@@ -436,7 +436,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwmem",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwmem",
       "url": "files/ff16dbbc1aa3d46342264e8e3176562dbfbf58e6047e2955c2d04655caccb20d.app",
       "sha256": "ff16dbbc1aa3d46342264e8e3176562dbfbf58e6047e2955c2d04655caccb20d",
       "bytes": 4846
@@ -451,7 +451,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwmemedit",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwmemedit",
       "url": "files/a9b8730cb6d1e631749f341f2cf5103a0c9b9abd5421d9952e2b416ede64fd98.app",
       "sha256": "a9b8730cb6d1e631749f341f2cf5103a0c9b9abd5421d9952e2b416ede64fd98",
       "bytes": 1971
@@ -466,7 +466,7 @@
       "version": "0.4",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwqsoauto",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwqsoauto",
       "url": "files/40d20652b008e8134b26faf5e69116b8335ffb3a7c944819d4c15abdbc5d037b.app",
       "sha256": "40d20652b008e8134b26faf5e69116b8335ffb3a7c944819d4c15abdbc5d037b",
       "bytes": 6434
@@ -481,7 +481,7 @@
       "version": "0.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwqsotrainer",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwqsotrainer",
       "url": "files/9cb512de5c8c5853d7e9bd8f81d66998495ff3640d491482bfe589da58ce9dda.app",
       "sha256": "9cb512de5c8c5853d7e9bd8f81d66998495ff3640d491482bfe589da58ce9dda",
       "bytes": 5652
@@ -496,7 +496,7 @@
       "version": "0.6",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwtrainer",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwtrainer",
       "url": "files/a8bb9738821e73dc67743b735fc10a99bb8486dd8f83efacbf11177d2eb083c5.app",
       "sha256": "a8bb9738821e73dc67743b735fc10a99bb8486dd8f83efacbf11177d2eb083c5",
       "bytes": 6883
@@ -511,7 +511,7 @@
       "version": "1.7",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/cwusb",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/cwusb",
       "url": "files/454b99b37c3cec86ba2182f4fd308006d97f3e71e7f7085c3e344a1bea975b12.app",
       "sha256": "454b99b37c3cec86ba2182f4fd308006d97f3e71e7f7085c3e344a1bea975b12",
       "bytes": 4519
@@ -526,7 +526,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/doppler",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/doppler",
       "url": "files/04af58898387c66a7f0ed8743648fd69c2d1528edea352382da893c7ecdff614.app",
       "sha256": "04af58898387c66a7f0ed8743648fd69c2d1528edea352382da893c7ecdff614",
       "bytes": 4096
@@ -541,7 +541,7 @@
       "version": "3.6",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/epirb406",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/epirb406",
       "url": "files/b22d03589ee6654ae7d9826f4597f0b1a72743268f9e74c73c9165994f7ae55c.app",
       "sha256": "b22d03589ee6654ae7d9826f4597f0b1a72743268f9e74c73c9165994f7ae55c",
       "bytes": 4998
@@ -556,7 +556,7 @@
       "version": "1.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/flashmap",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/flashmap",
       "url": "files/18de0c9fcc2d8ec0b1ed7eac5da3222fd8a3df4e2f1fa2b35207ac11b34baa51.app",
       "sha256": "18de0c9fcc2d8ec0b1ed7eac5da3222fd8a3df4e2f1fa2b35207ac11b34baa51",
       "bytes": 1935
@@ -571,7 +571,7 @@
       "version": "V.00.05b",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/flexrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/flexrx",
       "url": "files/2c3fe3c6a55a6bb6e4f13a2529782010c6d12cc79ad5251458559b6745dabf8c.app",
       "sha256": "2c3fe3c6a55a6bb6e4f13a2529782010c6d12cc79ad5251458559b6745dabf8c",
       "bytes": 4376
@@ -586,7 +586,7 @@
       "version": "1.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/fm",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/fm",
       "url": "files/775a35898440e1b874eec591bb003c2507a1da6a0cecf57646a29ed254784b94.app",
       "sha256": "775a35898440e1b874eec591bb003c2507a1da6a0cecf57646a29ed254784b94",
       "bytes": 2789
@@ -601,7 +601,7 @@
       "version": "1.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/foxhunt",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/foxhunt",
       "url": "files/99258421ad4c502a86a0f97291873c9b0a2188a30fba73fd0f940a58f66377b4.app",
       "sha256": "99258421ad4c502a86a0f97291873c9b0a2188a30fba73fd0f940a58f66377b4",
       "bytes": 3269
@@ -616,7 +616,7 @@
       "version": "0.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/geonav",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/geonav",
       "url": "files/38aeff0bbede18860dd817a986fe6b6ff4c2e722f4ed7be397a9bc3da57b2a6c.app",
       "sha256": "38aeff0bbede18860dd817a986fe6b6ff4c2e722f4ed7be397a9bc3da57b2a6c",
       "bytes": 3963
@@ -633,7 +633,7 @@
         "handoffb"
       ],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/handoffa",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/handoffa",
       "url": "files/aab98714d601b92bb27b26c4db119e464c371e5ce540c363df7549b01a84b300.app",
       "sha256": "aab98714d601b92bb27b26c4db119e464c371e5ce540c363df7549b01a84b300",
       "bytes": 1512
@@ -650,7 +650,7 @@
         "handoffa"
       ],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/handoffb",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/handoffb",
       "url": "files/12ff96e84df49b424da4041b5081a96b0d748a5ef7ba3a14276caa3774b8bdec.app",
       "sha256": "12ff96e84df49b424da4041b5081a96b0d748a5ef7ba3a14276caa3774b8bdec",
       "bytes": 1512
@@ -665,7 +665,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/hellmaze",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/hellmaze",
       "url": "files/3ff2bbe6d8c047a6f23d32135050e8a8946fe18727902f977965f677f1a7f09a.app",
       "sha256": "3ff2bbe6d8c047a6f23d32135050e8a8946fe18727902f977965f677f1a7f09a",
       "bytes": 5086
@@ -680,7 +680,7 @@
       "version": "1.3.2-k10",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/hfreceiver",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/hfreceiver",
       "url": "files/ba3666282ded1941083570224ffe85cf20427c0d6102074ab8572d4892275ca6.app",
       "sha256": "ba3666282ded1941083570224ffe85cf20427c0d6102074ab8572d4892275ca6",
       "bytes": 3576
@@ -695,7 +695,7 @@
       "version": "3.4",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/kchat",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/kchat",
       "url": "files/c27359267f799441c7271449fa7383014ce096b12bf64e4f4aece67bd028443f.app",
       "sha256": "c27359267f799441c7271449fa7383014ce096b12bf64e4f4aece67bd028443f",
       "bytes": 7999
@@ -710,7 +710,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/kisstnc",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/kisstnc",
       "url": "files/2ab97671632ca7309249bc946c045e911ac85ca11525e0de7cd8d8fa1c47b5d7.app",
       "sha256": "2ab97671632ca7309249bc946c045e911ac85ca11525e0de7cd8d8fa1c47b5d7",
       "bytes": 3807
@@ -725,7 +725,7 @@
       "version": "2.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/klink",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/klink",
       "url": "files/43977ee8d11a15f4cc877d37db2cd3da73002f7600baa0ad1f70fbe82032424c.app",
       "sha256": "43977ee8d11a15f4cc877d37db2cd3da73002f7600baa0ad1f70fbe82032424c",
       "bytes": 7990
@@ -740,7 +740,7 @@
       "version": "1.4",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/krelay",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/krelay",
       "url": "files/6e960f2387fa25b24347f26d1e5e541c3a50b75562f5eb320a9eb4dae99dccb0.app",
       "sha256": "6e960f2387fa25b24347f26d1e5e541c3a50b75562f5eb320a9eb4dae99dccb0",
       "bytes": 7609
@@ -755,7 +755,7 @@
       "version": "1.3",
       "deps": [],
       "beam": true,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/marine",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/marine",
       "url": "files/e3c554de0c10cd9913fdf2a6720812a89e8834cf3e26187351d309ec6d70343c.app",
       "sha256": "e3c554de0c10cd9913fdf2a6720812a89e8834cf3e26187351d309ec6d70343c",
       "bytes": 5518
@@ -770,10 +770,40 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/minesweeper",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/minesweeper",
       "url": "files/4858c5e48a6fb7a16f9382fda4527fc52f33d62a87c305dde38368c609f2d1c1.app",
       "sha256": "4858c5e48a6fb7a16f9382fda4527fc52f33d62a87c305dde38368c609f2d1c1",
       "bytes": 3926
+    },
+    {
+      "id": "pager_rx",
+      "name": "BB Pager RX",
+      "file": "PagerRX.app",
+      "origin": "F4HWN / TonTo",
+      "category": "radio",
+      "status": "built",
+      "version": "1.0",
+      "deps": [],
+      "beam": false,
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/pager_rx",
+      "url": "files/6d5058e3a50eba409fb7323bc95fe8c3c6a84ff435e5224053b72fd2937bc700.app",
+      "sha256": "6d5058e3a50eba409fb7323bc95fe8c3c6a84ff435e5224053b72fd2937bc700",
+      "bytes": 4652
+    },
+    {
+      "id": "pager_tx",
+      "name": "Pager TX",
+      "file": "PagerTX.app",
+      "origin": "F4HWN / TonTo",
+      "category": "radio",
+      "status": "built",
+      "version": "1.0",
+      "deps": [],
+      "beam": false,
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/pager_tx",
+      "url": "files/29a1bb57d6c7a8a9d3efa14f5bc9eb80a4f089df6af6ec6fcff55ea321e67ef0.app",
+      "sha256": "29a1bb57d6c7a8a9d3efa14f5bc9eb80a4f089df6af6ec6fcff55ea321e67ef0",
+      "bytes": 7752
     },
     {
       "id": "pickray",
@@ -785,7 +815,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/pickray",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/pickray",
       "url": "files/e334e48772b0d5b7a387044ba48176e9919ffe610e71801c2db7738e86cc28f1.app",
       "sha256": "e334e48772b0d5b7a387044ba48176e9919ffe610e71801c2db7738e86cc28f1",
       "bytes": 6901
@@ -800,7 +830,7 @@
       "version": "2.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/plasma",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/plasma",
       "url": "files/a5207385fb5423734f220072755b188a3f97209b097e59d11c94dc5d73479935.app",
       "sha256": "a5207385fb5423734f220072755b188a3f97209b097e59d11c94dc5d73479935",
       "bytes": 2389
@@ -815,7 +845,7 @@
       "version": "0.9",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/pocsagrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/pocsagrx",
       "url": "files/0dce7d622475d947370449d1628d22f7cec70067ca2cc509610f129975d37198.app",
       "sha256": "0dce7d622475d947370449d1628d22f7cec70067ca2cc509610f129975d37198",
       "bytes": 4184
@@ -830,7 +860,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/qrmap",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/qrmap",
       "url": "files/30cb48ba760554500486fb588cbeca8fef0b22643ea84e9e1cb82bba280c029b.app",
       "sha256": "30cb48ba760554500486fb588cbeca8fef0b22643ea84e9e1cb82bba280c029b",
       "bytes": 2931
@@ -845,7 +875,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/rapidroll",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/rapidroll",
       "url": "files/287fa397aac80d278f433efe9f1a601e98032081aace62c9c927a8bd892b07b9.app",
       "sha256": "287fa397aac80d278f433efe9f1a601e98032081aace62c9c927a8bd892b07b9",
       "bytes": 3559
@@ -860,7 +890,7 @@
       "version": "0.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/resistor",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/resistor",
       "url": "files/91b53199d7f55415eb98319a7a83dace7fa6661faa3a9f00ea3e2fa046c94127.app",
       "sha256": "91b53199d7f55415eb98319a7a83dace7fa6661faa3a9f00ea3e2fa046c94127",
       "bytes": 3205
@@ -875,7 +905,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/satfm",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/satfm",
       "url": "files/958d657814e61aefba4b2162e67cc0f322017533057a92d36cf1e89c5409ca72.app",
       "sha256": "958d657814e61aefba4b2162e67cc0f322017533057a92d36cf1e89c5409ca72",
       "bytes": 3867
@@ -890,7 +920,7 @@
       "version": "1.9",
       "deps": [],
       "beam": true,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/scan406",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/scan406",
       "url": "files/3c84d9246a5061de9318d832fd870f27bace78cf7c91461f84d6f52aef1ccca5.app",
       "sha256": "3c84d9246a5061de9318d832fd870f27bace78cf7c91461f84d6f52aef1ccca5",
       "bytes": 4564
@@ -905,7 +935,7 @@
       "version": "1.0",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/selcall",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/selcall",
       "url": "files/f10eee70909a07f2549b8cef36ee92caac90e39ccb174cb34ca2f158242ce3be.app",
       "sha256": "f10eee70909a07f2549b8cef36ee92caac90e39ccb174cb34ca2f158242ce3be",
       "bytes": 3264
@@ -920,7 +950,7 @@
       "version": "2.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sigfind",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sigfind",
       "url": "files/92cd420d7b6aae941aa377ef6562b2f3376b479a7fb07f4020efb4fa1c4f12cd.app",
       "sha256": "92cd420d7b6aae941aa377ef6562b2f3376b479a7fb07f4020efb4fa1c4f12cd",
       "bytes": 3669
@@ -935,7 +965,7 @@
       "version": "1.5",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/siradio",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/siradio",
       "url": "files/1594f1aaee6a9f1ae8b664b4d6d940cf7489b8936e574c5268853ec6391a865f.app",
       "sha256": "1594f1aaee6a9f1ae8b664b4d6d940cf7489b8936e574c5268853ec6391a865f",
       "bytes": 4076
@@ -950,7 +980,7 @@
       "version": "1.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/snake",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/snake",
       "url": "files/d3140db4f636e220b52571711816ee5d360723ce3a0d34dda14edaa456cb72b4.app",
       "sha256": "d3140db4f636e220b52571711816ee5d360723ce3a0d34dda14edaa456cb72b4",
       "bytes": 3102
@@ -965,7 +995,7 @@
       "version": "1.5",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sokoban",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sokoban",
       "url": "files/46ae43441661694a2d9e1fe2caeb74481d71a7d0771b4b824ced5094cf5197e3.app",
       "sha256": "46ae43441661694a2d9e1fe2caeb74481d71a7d0771b4b824ced5094cf5197e3",
       "bytes": 4396
@@ -980,7 +1010,7 @@
       "version": "0.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sondedfm17",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sondedfm17",
       "url": "files/f5f457edf1f48d72e33ac6683e534bd3373e85eb214b5bc092cf69de3f170c01.app",
       "sha256": "f5f457edf1f48d72e33ac6683e534bd3373e85eb214b5bc092cf69de3f170c01",
       "bytes": 4490
@@ -995,7 +1025,7 @@
       "version": "0.7",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sondem10",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sondem10",
       "url": "files/baeb70b9c33c1f2e818c5d04b5449a8e625c87adf06363953fe1cb24ae86e30c.app",
       "sha256": "baeb70b9c33c1f2e818c5d04b5449a8e625c87adf06363953fe1cb24ae86e30c",
       "bytes": 4580
@@ -1010,7 +1040,7 @@
       "version": "1.5",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sondem20",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sondem20",
       "url": "files/fec724c9ed42a8a3395160698a410cd680221ee7f773c81248a127542ed7b09a.app",
       "sha256": "fec724c9ed42a8a3395160698a410cd680221ee7f773c81248a127542ed7b09a",
       "bytes": 4674
@@ -1025,7 +1055,7 @@
       "version": "0.4",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sondemrz",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sondemrz",
       "url": "files/27ec4f3d4adefd5e239dba821318281f0541c11f470149805449f81151f0538f.app",
       "sha256": "27ec4f3d4adefd5e239dba821318281f0541c11f470149805449f81151f0538f",
       "bytes": 4434
@@ -1040,7 +1070,7 @@
       "version": "0.8",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sonders41",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sonders41",
       "url": "files/33c9deba2b1a559ba88a276f2651ed5bc6a98c239e241a9bcd979d2a7439c14b.app",
       "sha256": "33c9deba2b1a559ba88a276f2651ed5bc6a98c239e241a9bcd979d2a7439c14b",
       "bytes": 4510
@@ -1055,7 +1085,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/spaceimpact",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/spaceimpact",
       "url": "files/1ac89e7a6222f060c27fb2d900d3da109c38f916051025a692874f237f142652.app",
       "sha256": "1ac89e7a6222f060c27fb2d900d3da109c38f916051025a692874f237f142652",
       "bytes": 4485
@@ -1070,7 +1100,7 @@
       "version": "1.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/spectrum3d",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/spectrum3d",
       "url": "files/935f2d40d657216c8b234c8efff59e1881e700f05a9646f0049eb7120b17722a.app",
       "sha256": "935f2d40d657216c8b234c8efff59e1881e700f05a9646f0049eb7120b17722a",
       "bytes": 4275
@@ -1085,7 +1115,7 @@
       "version": "0.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/spectrumlink",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/spectrumlink",
       "url": "files/42ce452c0f34deca4145efe8528819af8aae735792f3b8714ed97e78ec9c67dc.app",
       "sha256": "42ce452c0f34deca4145efe8528819af8aae735792f3b8714ed97e78ec9c67dc",
       "bytes": 3320
@@ -1100,7 +1130,7 @@
       "version": "0.8",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sstv",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sstv",
       "url": "files/c03bb229ab1a83159bf86b9cceee84edd2ed06092de4ed4a80375b2e44ccdc26.app",
       "sha256": "c03bb229ab1a83159bf86b9cceee84edd2ed06092de4ed4a80375b2e44ccdc26",
       "bytes": 6466
@@ -1115,7 +1145,7 @@
       "version": "1.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/sysinfo",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/sysinfo",
       "url": "files/861f959e6d84b6042e22b71567b02979050f88deff8d4779f28c689b04f78adb.app",
       "sha256": "861f959e6d84b6042e22b71567b02979050f88deff8d4779f28c689b04f78adb",
       "bytes": 5842
@@ -1130,7 +1160,7 @@
       "version": "0.5",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/temp433",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/temp433",
       "url": "files/d46823fc3d124a57bd69cebb3566734d932a4cddf2fb31ff260df90c3369d2eb.app",
       "sha256": "d46823fc3d124a57bd69cebb3566734d932a4cddf2fb31ff260df90c3369d2eb",
       "bytes": 6325
@@ -1145,7 +1175,7 @@
       "version": "1.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/tetris",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/tetris",
       "url": "files/4551f5d2e36acad6d736ce73bd24954945e00c2eadc2d7c8c7be34501274ae83.app",
       "sha256": "4551f5d2e36acad6d736ce73bd24954945e00c2eadc2d7c8c7be34501274ae83",
       "bytes": 3968
@@ -1160,7 +1190,7 @@
       "version": "1.1",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/thermo",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/thermo",
       "url": "files/9e2d1e548ba2b246047c7e7799d9a30086431ca2aa95f38c21471289a31f9670.app",
       "sha256": "9e2d1e548ba2b246047c7e7799d9a30086431ca2aa95f38c21471289a31f9670",
       "bytes": 4406
@@ -1175,7 +1205,7 @@
       "version": "0.6",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/tonecall",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/tonecall",
       "url": "files/b5dd55357e5cd42e21b74ae9d6bad572709a5851b0eac18441e4e1a1439ac0c0.app",
       "sha256": "b5dd55357e5cd42e21b74ae9d6bad572709a5851b0eac18441e4e1a1439ac0c0",
       "bytes": 2912
@@ -1190,7 +1220,7 @@
       "version": "1.3.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/tpmsrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/tpmsrx",
       "url": "files/7256b71b8fbef99072815b395c7a1e1e61455ccbc0fb3e3c5bc9b5838faeacde.app",
       "sha256": "7256b71b8fbef99072815b395c7a1e1e61455ccbc0fb3e3c5bc9b5838faeacde",
       "bytes": 4400
@@ -1205,7 +1235,7 @@
       "version": "1.3.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/tpmsrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/tpmsrx",
       "url": "files/e486965af3810e0ba23dc33eb6c271cd422edb97330a18cdca091a7edd0b1950.app",
       "sha256": "e486965af3810e0ba23dc33eb6c271cd422edb97330a18cdca091a7edd0b1950",
       "bytes": 4100
@@ -1220,7 +1250,7 @@
       "version": "1.3.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/tpmsrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/tpmsrx",
       "url": "files/598b70ba1d750f485536a26c367b1536507127ccc2362f96d747a797c3a5bd66.app",
       "sha256": "598b70ba1d750f485536a26c367b1536507127ccc2362f96d747a797c3a5bd66",
       "bytes": 4068
@@ -1235,7 +1265,7 @@
       "version": "1.3.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/tpmsrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/tpmsrx",
       "url": "files/2d9f3dc9a48b02a8cfc3f5e7786059b72f327c3ca9ebd98635e1fb1ee6c683d6.app",
       "sha256": "2d9f3dc9a48b02a8cfc3f5e7786059b72f327c3ca9ebd98635e1fb1ee6c683d6",
       "bytes": 4396
@@ -1250,7 +1280,7 @@
       "version": "1.3.2",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/tpmsrx",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/tpmsrx",
       "url": "files/301d357483b3f8f83d273e7f7148c1c268d55b82e0f070533fe8c2eb5c523c3d.app",
       "sha256": "301d357483b3f8f83d273e7f7148c1c268d55b82e0f070533fe8c2eb5c523c3d",
       "bytes": 4176
@@ -1265,7 +1295,7 @@
       "version": "0.3",
       "deps": [],
       "beam": false,
-      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/6f6621bc24305321ca9ca1bca6c1b8363ac2d1ff/App/apps/vfotest",
+      "source": "https://github.com/iittu/TonTo-uvk10pro/tree/efc05c3de7206d9f7dfca6aba1fd09721e31b524/App/apps/vfotest",
       "url": "files/ac418ae098720f16e480ffa895a141176362dcce7aaa48016b1c7d828b95595c.app",
       "sha256": "ac418ae098720f16e480ffa895a141176362dcce7aaa48016b1c7d828b95595c",
       "bytes": 2652
