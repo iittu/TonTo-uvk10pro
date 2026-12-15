@@ -1,0 +1,72 @@
+TonTo LCD resources for UV-K10 Pro
+
+K10Font 1.3 and the small ASCII font in the Chinese interface are derived from
+Olafi (commit bec6d615b52b4073d5706dc8f48c2aab01b0cff2).
+https://github.com/iittu/uvk10pro-Olafi-firmware/tree/bec6d615b52b4073d5706dc8f48c2aab01b0cff2/App/ui/fonts/losehu
+
+Olafi uses the following resources from losehu/uv-k5-firmware-custom.
+https://github.com/losehu/uv-k5-firmware-custom/tree/49222a9f431a006dfaaaa665b839e4953b1a1882
+
+- gb2312.dat is the upstream uv-k5font/uv-k5font_full/chinese_array.txt.
+  TonTo selects 321 UI glyphs, transposes the bit order into 12-bit rows
+  with a blank last column, and derives compact glyphs while drawing.
+- ascii.inc contains Olafi's five-column adaptation of the upstream
+  standard small ASCII in font.c. Dual Tachyon and losehu contributors.
+  TonTo retains the stock K10 degree sign.
+
+See the Apache License, Version 2.0 in LICENSE and the upstream notices.
+No Pinyin or other Olafi resource partitions are used by this build.
+
+The following notice applies to legacy K10Font 1.1 installations.
+The firmware can still read that font when upgrading from v1.0.2.
+
+COMMENT ========================================================== 
+COMMENT                Wen Quan Yi Bitmap Song 
+COMMENT ----------------------------------------------------------
+COMMENT Summary:
+COMMENT 
+COMMENT     	Authors  : WenQuanYi Contributors
+COMMENT     	Webpage  : http://wenq.org/en/
+COMMENT     	Font Name: WenQuanYi Bitmap Song
+COMMENT     	Version  : 0.9.9.8
+COMMENT     	Release  : 8
+COMMENT     	Copyright: (C)2004-2010, WenQuanYi Project 
+COMMENT     		   Board of Trustees and Qianqian Fang
+COMMENT     	License  : GPL v2 (with font embedding exception)
+COMMENT 
+COMMENT           May the Font be with you, forever!
+COMMENT ----------------------------------------------------------
+COMMENT WenQuanYi bitmap fonts include all 20,932 Unicode 5.2 
+COMMENT CJK Unified Ideographs (U4E00 - U9FA5) and 6,582 
+COMMENT CJK Extension A characters (U3400 - U4DB5) at 
+COMMENT 5 different pixel sizes (9pt-12X12, 10pt-13X13, 
+COMMENT 10.5pt-14x14, 11pt-15X15 and 12pt-16x16 pixel).
+COMMENT Use of this bitmap font for on-screen display of Chinese 
+COMMENT (traditional and simplified) in web pages and elsewhere 
+COMMENT eliminates the annoying "blurring" problems caused by 
+COMMENT insufficient "hinting" of anti-aliased vector CJK fonts. 
+COMMENT In addition, Latin characters, Japanese Kanas and 
+COMMENT Korean Hangul glyphs (U+AC00~U+D7A3) are also included.
+COMMENT ----------------------------------------------------------
+COMMENT WenQuanYi Contributors:
+COMMENT 
+COMMENT Project Maintainer: Qianqian Fang(fangq<at>nmr.mgh.harvard.edu)
+COMMENT
+COMMENT Major contributors: wanghong, tchaikov,ailantian,niqiu,fiag
+COMMENT                     caiqian,fundawang
+COMMENT Other contributors: activeion,amadeoh,BabyPBC,BenBear,  
+COMMENT                     brep,chaoslawful,DannyZeng,farm,fiag,keykeen,
+COMMENT                     liyi,lucifer,nilarcs,niqiu,pangwa,pathfinder,
+COMMENT                     pinker,PONY,pupilzeng,shhky,stid,wuler.lv,
+COMMENT                     xnuxmwx,namespace,leftstand,MarkLam,buick,
+COMMENT                     liqian,qinling,Seeker,xiaoma,ZaiJianQingRen,
+COMMENT 		    SiCengXiangShi,the_owl,whppc,eka,failsafe,
+COMMENT                     musiccow,Blueelf,lenovox,udi,leal
+COMMENT ----------------------------------------------------------
+COMMENT This file: WenQuanYi Bitmap Song 9pt medium
+COMMENT Created by Qianqian Fang (fangq<at>nmr.mgh.harvard.edu)
+COMMENT ----------------------------------------------------------
+
+Glyph source: https://github.com/claychow/Dondji/tree/c80bea0ec52303c565070922a9db85bac2e8e5d1
+docs/font/cn_font.bin and App/bdf/wenquanyi_9pt.bdf
+K10Font 1.1 used a subset of these glyphs.

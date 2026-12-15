@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181221">
   <title>通透 · K10 Pro 设备工作台</title>
-  <link rel="stylesheet" href="./ui/e4615c522ae1406d/style.css">
-  <link rel="icon" href="./ui/e4615c522ae1406d/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./ui/d78f0ca27ac65eef/style.css">
+  <link rel="icon" href="./ui/d78f0ca27ac65eef/icons.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="toolbar">
   <button id="menuToggle" class="menu-toggle" type="button" aria-label="导航菜单" aria-controls="toolNav" aria-expanded="false"><span aria-hidden="true"></span></button>
-  <a class="brand" href="#firmware"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#signal"></use></svg></span><span>通透<small>TonTo Studio</small></span></a>
+  <a class="brand" href="#firmware"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#signal"></use></svg></span><span>通透<small>TonTo Studio</small></span></a>
   <span class="toolbar-title" id="toolbarTitle">固件与刷写</span>
   <span class="status" id="connection" role="status">串口空闲</span>
 </header>
 <div class="shell">
   <nav class="sidebar" id="toolNav" aria-label="设备工具">
     <div class="device-label"><span>UV-K10 Pro</span><small>TonTo · F4HWN v7</small></div>
-    <a href="#firmware" data-panel="firmware"><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#chip"></use></svg>固件与刷写</a>
-    <a href="#apps" data-panel="apps"><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#grid"></use></svg>App 管理</a>
-    <a href="#backup" data-panel="backup"><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#storage"></use></svg>备份与校准</a>
+    <a href="#firmware" data-panel="firmware"><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#chip"></use></svg>固件与刷写</a>
+    <a href="#apps" data-panel="apps"><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#grid"></use></svg>App 管理</a>
+    <a href="#backup" data-panel="backup"><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#storage"></use></svg>备份与校准</a>
     <div class="sidebar-bottom">
-      <a href="https://github.com/iittu/TonTo-uvk10pro/releases/tag/v1.0.2">正式版下载 ↗</a>
+      <a href="https://github.com/iittu/TonTo-uvk10pro/releases/tag/v1.0.3">正式版下载 ↗</a>
       <a href="https://github.com/iittu/TonTo-uvk10pro/blob/main/docs/operations.md">操作手册 ↗</a>
       <a href="https://github.com/iittu/TonTo">固件源码 ↗</a>
     </div>
@@ -34,14 +34,15 @@
     </div>
     <p id="serialHelp" class="notice" hidden>当前浏览器无法打开串口。仍可配置固件和验证文件，连接设备时请使用支持 Web Serial 的浏览器。</p>
     <div class="device-actions" id="deviceActions">
-      <button class="primary icon-button" id="flash" type="button" disabled><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#bolt"></use></svg>刷写主固件</button>
-      <a class="button primary icon-button" href="#apps"><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#grid"></use></svg>安装 / 删除 App</a>
+      <button class="primary icon-button" id="flash" type="button" disabled><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#bolt"></use></svg>刷写主固件</button>
+      <a class="button primary icon-button" href="#apps"><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#grid"></use></svg>安装 / 删除 App</a>
     </div>
     <section id="firmware-panel" class="workspace" aria-label="固件与应用">
       <div class="card-stack">
         <section id="firmware-view" class="card-stack">
           <section class="card">
-            <div class="section-heading"><h2>固件配置</h2><span class="muted">通透 v1.0.2</span></div>
+            <div class="section-heading"><h2>固件配置</h2><span class="muted">通透 v1.0.3</span></div>
+            <p>新版中文使用 Olafi 字形。刷写后请正常开机，在「安装 / 删除 App」更新 K10Font 1.3。</p>
             <h3 id="featureHeading">高级功能</h3>
             <div id="features" class="features" aria-labelledby="featureHeading"></div>
           </section>
@@ -74,7 +75,8 @@
           <p id="appDeviceStatus" class="muted" role="status">连接正常开机的手台，可查看或删除已安装的 App。</p>
           <div id="deviceApps"></div>
           <div class="section-heading"><h2>选择应用</h2><button class="text-button" id="reset">恢复默认组合</button></div>
-          <div class="buttons"><button class="primary icon-button" id="installApps" type="button" disabled><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#grid"></use></svg>安装所选 App 与字库</button></div>
+          <p class="muted">不勾选 App 即可只更新 K10Font 1.3。已安装短波或调频广播的用户可同时勾选对应应用更新。</p>
+          <div class="buttons"><button class="primary icon-button" id="installApps" type="button" disabled><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#grid"></use></svg>安装所选 App 与字库</button></div>
           <p class="muted" id="installStatus" role="status"></p>
           <progress id="installProgress" value="0" max="1" aria-label="App 安装进度" hidden></progress>
           <div class="segments" aria-label="应用列表"><button id="allApps" type="button" aria-pressed="true">全部</button><button id="chosenApps" type="button" aria-pressed="false">已选 <span id="chosenCount">0</span></button></div>
@@ -102,7 +104,7 @@
         <button id="retryCatalogue" type="button" hidden>重新加载目录</button>
         <p id="alert" role="status" class="message" hidden></p>
         <div id="progress" role="status"></div><progress id="work" value="0" max="1" aria-label="刷写进度" hidden></progress>
-        <div class="downloads"><button class="icon-button" id="downloadBundle" disabled><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#download"></use></svg>下载整包 BIN</button><button class="icon-button" id="download" disabled><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#download"></use></svg>下载 ZIP</button></div>
+        <div class="downloads"><button class="icon-button" id="downloadBundle" disabled><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#download"></use></svg>下载整包 BIN</button><button class="icon-button" id="download" disabled><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#download"></use></svg>下载 ZIP</button></div>
       </section>
     </section>
     <section id="backup-panel" class="workspace" aria-label="备份与校准" hidden>
@@ -116,7 +118,7 @@
             <label><input type="radio" name="method" value="channels"><span><b>信道与校准</b><small>两遍读取信道、属性和校准。通透运行时也备份通透信道。</small></span></label>
             <label><input type="radio" name="method" value="full"><span><b>片外 Flash 可读区</b><small>511 个扇区读两遍，再单独读取校准区。</small></span><code>511 扇区</code></label>
           </fieldset>
-          <div class="buttons"><button id="readBackup" class="primary icon-button"><svg class="icon" aria-hidden="true"><use href="./ui/e4615c522ae1406d/icons.svg#storage"></use></svg>连接并读取备份</button><button id="stopBackup" hidden>停止读取</button></div>
+          <div class="buttons"><button id="readBackup" class="primary icon-button"><svg class="icon" aria-hidden="true"><use href="./ui/d78f0ca27ac65eef/icons.svg#storage"></use></svg>连接并读取备份</button><button id="stopBackup" hidden>停止读取</button></div>
           <p id="readStatus" role="status" class="muted">备份由浏览器本地处理，可下载保存。</p><progress id="readProgress" max="1" value="0" aria-label="备份读取进度" hidden></progress>
           <div id="readResult" class="read-result" hidden><h3 id="verdict"></h3><dl id="details"></dl><div class="buttons"><button id="saveBin">下载校准 BIN</button><button id="saveZip">下载备份 ZIP</button></div></div>
         </div>
@@ -136,7 +138,7 @@
     <footer>
       <details class="preview">
         <summary>查看固件画面示例</summary>
-        <div class="preview-body"><div class="lcd"><canvas id="lcd" width="128" height="64" aria-label="固件 LCD 画面示例"></canvas></div><label for="screen">选择画面 <select id="screen"><option value="main-zh">主界面</option><option value="SWRadio">短波接收</option><option value="SystemInfo">系统信息</option></select></label></div>
+        <div class="preview-body"><div class="lcd"><canvas id="lcd" width="128" height="64" aria-label="固件 LCD 画面示例"></canvas></div><label for="screen">选择画面 <select id="screen"><option value="main-zh">主界面</option><option value="main-dual-name-zh">双守名称与频率</option><option value="language-zh">语言菜单</option><option value="SWRadio">短波接收</option><option value="SystemInfo">系统信息</option></select></label></div>
       </details>
       <a href="https://github.com/iittu/TonTo-uvk10pro/blob/main/docs/k10-apps.md">App 适配记录 ↗</a>
     </footer>
@@ -145,7 +147,7 @@
 <dialog id="confirm">
   <h2>刷写 K10 Pro 主固件</h2>
   <p>先保存本机校准。关机后按住 PTT 开机进入 DFU，再选择 USB 设备。</p>
-  <p>刷写期间请保持页面和 USB 连接。写完后正常开机，可在 App 管理中安装中文字库和应用。</p>
+  <p>刷写期间请保持页面和 USB 连接。写完后正常开机，在 App 管理中安装 K10Font 1.3。无需勾选其他应用。</p>
   <form method="dialog"><button value="cancel">返回</button><button id="startFlash" class="primary">选择设备并开始</button></form>
 </dialog>
 <dialog id="factoryConfirm" aria-labelledby="factoryConfirmTitle">
@@ -153,8 +155,8 @@
   <p>先保存本机信道和校准。连接 USB，关机后按住 PTT 开机进入 DFU。刷写期间保持页面和 USB 连接。</p>
   <form method="dialog"><button value="cancel">返回</button><button id="startFactory" class="primary">选择设备并恢复</button></form>
 </dialog>
-<script src="./ui/e4615c522ae1406d/vendor/fflate.js"></script>
-<script type="module" src="./ui/e4615c522ae1406d/studio.js"></script>
-<script type="module" src="./ui/e4615c522ae1406d/ui.js"></script>
+<script src="./ui/d78f0ca27ac65eef/vendor/fflate.js"></script>
+<script type="module" src="./ui/d78f0ca27ac65eef/studio.js"></script>
+<script type="module" src="./ui/d78f0ca27ac65eef/ui.js"></script>
 </body>
 </html>
